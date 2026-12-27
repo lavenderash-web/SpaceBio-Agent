@@ -1,0 +1,1313 @@
+{
+  "COG": {
+    "analysis_metadata": {
+      "feature_block": "COG",
+      "isolates": 63,
+      "original_features": 23,
+      "features_used": 23,
+      "principal_components": 23,
+      "preprocessing": "StandardScaler",
+      "pc1_variance_percent": 39.8814,
+      "pc2_variance_percent": 20.6031,
+      "pc1_pc2_cumulative_percent": 60.4845
+    },
+    "variance_explained": [
+      {
+        "PC": "PC1",
+        "explained_variance": 9.320667064913412,
+        "explained_variance_ratio": 0.3988139116802153,
+        "cumulative_variance": 0.3988139116802153
+      },
+      {
+        "PC": "PC2",
+        "explained_variance": 4.815146482436729,
+        "explained_variance_ratio": 0.20603111243000513,
+        "cumulative_variance": 0.6048450241102205
+      },
+      {
+        "PC": "PC3",
+        "explained_variance": 2.529212097467227,
+        "explained_variance_ratio": 0.1082202553781699,
+        "cumulative_variance": 0.7130652794883904
+      },
+      {
+        "PC": "PC4",
+        "explained_variance": 1.537026788953732,
+        "explained_variance_ratio": 0.06576650166675739,
+        "cumulative_variance": 0.7788317811551477
+      },
+      {
+        "PC": "PC5",
+        "explained_variance": 1.3083208616810993,
+        "explained_variance_ratio": 0.05598060277724515,
+        "cumulative_variance": 0.8348123839323929
+      },
+      {
+        "PC": "PC6",
+        "explained_variance": 1.105653623703624,
+        "explained_variance_ratio": 0.04730885070367477,
+        "cumulative_variance": 0.8821212346360676
+      },
+      {
+        "PC": "PC7",
+        "explained_variance": 0.7068203893407652,
+        "explained_variance_ratio": 0.03024352252527776,
+        "cumulative_variance": 0.9123647571613454
+      },
+      {
+        "PC": "PC8",
+        "explained_variance": 0.5624993205698832,
+        "explained_variance_ratio": 0.024068293909822486,
+        "cumulative_variance": 0.9364330510711678
+      },
+      {
+        "PC": "PC9",
+        "explained_variance": 0.38053971250696383,
+        "explained_variance_ratio": 0.016282582591740355,
+        "cumulative_variance": 0.9527156336629081
+      },
+      {
+        "PC": "PC10",
+        "explained_variance": 0.2937734201023478,
+        "explained_variance_ratio": 0.012570015214869274,
+        "cumulative_variance": 0.9652856488777773
+      },
+      {
+        "PC": "PC11",
+        "explained_variance": 0.2532878824532692,
+        "explained_variance_ratio": 0.010837714777158525,
+        "cumulative_variance": 0.9761233636549359
+      },
+      {
+        "PC": "PC12",
+        "explained_variance": 0.19035776437184382,
+        "explained_variance_ratio": 0.008145052719844255,
+        "cumulative_variance": 0.9842684163747801
+      },
+      {
+        "PC": "PC13",
+        "explained_variance": 0.13456980836001778,
+        "explained_variance_ratio": 0.005757990419821331,
+        "cumulative_variance": 0.9900264067946014
+      },
+      {
+        "PC": "PC14",
+        "explained_variance": 0.08101474716218193,
+        "explained_variance_ratio": 0.0034664695128055786,
+        "cumulative_variance": 0.993492876307407
+      },
+      {
+        "PC": "PC15",
+        "explained_variance": 0.055496445420005334,
+        "explained_variance_ratio": 0.0023745891069981598,
+        "cumulative_variance": 0.9958674654144052
+      },
+      {
+        "PC": "PC16",
+        "explained_variance": 0.027170667076054908,
+        "explained_variance_ratio": 0.0011625820280989686,
+        "cumulative_variance": 0.9970300474425041
+      },
+      {
+        "PC": "PC17",
+        "explained_variance": 0.0231140082859137,
+        "explained_variance_ratio": 0.0009890051854566256,
+        "cumulative_variance": 0.9980190526279608
+      },
+      {
+        "PC": "PC18",
+        "explained_variance": 0.013834756635287156,
+        "explained_variance_ratio": 0.0005919633618963453,
+        "cumulative_variance": 0.9986110159898571
+      },
+      {
+        "PC": "PC19",
+        "explained_variance": 0.01148816229928277,
+        "explained_variance_ratio": 0.0004915569789893252,
+        "cumulative_variance": 0.9991025729688464
+      },
+      {
+        "PC": "PC20",
+        "explained_variance": 0.010272685863536394,
+        "explained_variance_ratio": 0.00043954901555504273,
+        "cumulative_variance": 0.9995421219844015
+      },
+      {
+        "PC": "PC21",
+        "explained_variance": 0.00770530247343373,
+        "explained_variance_ratio": 0.0003296954819550667,
+        "cumulative_variance": 0.9998718174663566
+      },
+      {
+        "PC": "PC22",
+        "explained_variance": 0.0029957498588568886,
+        "explained_variance_ratio": 0.00012818253364329003,
+        "cumulative_variance": 0.9999999999999999
+      },
+      {
+        "PC": "PC23",
+        "explained_variance": 3.7164547897263e-30,
+        "explained_variance_ratio": 1.590201497329405e-31,
+        "cumulative_variance": 0.9999999999999999
+      }
+    ],
+    "top_loading_features": {
+      "PC1": [
+        {
+          "feature": "COG_B",
+          "loading": 0.2991947611042616
+        },
+        {
+          "feature": "COG_O",
+          "loading": 0.2929636075779691
+        },
+        {
+          "feature": "COG_S",
+          "loading": -0.28628123873805644
+        },
+        {
+          "feature": "COG_L",
+          "loading": 0.2801824937453514
+        },
+        {
+          "feature": "COG_N",
+          "loading": -0.2801633168497354
+        },
+        {
+          "feature": "COG_J",
+          "loading": 0.2778815642649338
+        },
+        {
+          "feature": "COG_K",
+          "loading": -0.2752595642388046
+        },
+        {
+          "feature": "COG_I",
+          "loading": 0.2608235463376911
+        },
+        {
+          "feature": "COG_H",
+          "loading": 0.24753842508892535
+        },
+        {
+          "feature": "COG_Z",
+          "loading": 0.23439693662975744
+        }
+      ],
+      "PC2": [
+        {
+          "feature": "COG_V",
+          "loading": 0.3980830958974997
+        },
+        {
+          "feature": "COG_G",
+          "loading": 0.33481777674809643
+        },
+        {
+          "feature": "COG_U",
+          "loading": 0.3284933640516253
+        },
+        {
+          "feature": "COG_E",
+          "loading": -0.3207400142848025
+        },
+        {
+          "feature": "COG_M",
+          "loading": -0.28837864120417855
+        },
+        {
+          "feature": "COG_H",
+          "loading": -0.27119520916660445
+        },
+        {
+          "feature": "COG_P",
+          "loading": -0.23532757120976008
+        },
+        {
+          "feature": "COG_L",
+          "loading": 0.21430296887550226
+        },
+        {
+          "feature": "COG_F",
+          "loading": -0.21409211262625225
+        },
+        {
+          "feature": "COG_D",
+          "loading": 0.20582969131784065
+        }
+      ]
+    },
+    "genus_counts": {
+      "Bacillus": 37,
+      "Virgibacillus": 11,
+      "Micrococcus": 4,
+      "Priestia": 3,
+      "Alkalihalobacillus": 2,
+      "Cytobacillus": 2,
+      "Staphylococcus": 1,
+      "Brevibacillus": 1,
+      "Brevibacterium": 1,
+      "Oceanobacillus": 1
+    },
+    "spore_status_counts": {
+      "yes": 55,
+      "no": 8
+    },
+    "figures": [
+      "outputs/pca/COG/figures/PCA_PC1_PC2.png",
+      "outputs/pca/COG/figures/PCA_Scree_Plot.png"
+    ]
+  },
+  "KEGG": {
+    "analysis_metadata": {
+      "feature_block": "KEGG",
+      "isolates": 63,
+      "original_features": 12,
+      "features_used": 12,
+      "principal_components": 12,
+      "preprocessing": "StandardScaler",
+      "pc1_variance_percent": 41.067,
+      "pc2_variance_percent": 22.5551,
+      "pc1_pc2_cumulative_percent": 63.622
+    },
+    "variance_explained": [
+      {
+        "PC": "PC1",
+        "explained_variance": 5.007520079484316,
+        "explained_variance_ratio": 0.41066963614818414,
+        "cumulative_variance": 0.41066963614818414
+      },
+      {
+        "PC": "PC2",
+        "explained_variance": 2.7502623195605933,
+        "explained_variance_ratio": 0.22555061350893726,
+        "cumulative_variance": 0.6362202496571214
+      },
+      {
+        "PC": "PC3",
+        "explained_variance": 1.6004923874191155,
+        "explained_variance_ratio": 0.1312573121957474,
+        "cumulative_variance": 0.7674775618528689
+      },
+      {
+        "PC": "PC4",
+        "explained_variance": 1.1090831499891645,
+        "explained_variance_ratio": 0.09095655462874089,
+        "cumulative_variance": 0.8584341164816097
+      },
+      {
+        "PC": "PC5",
+        "explained_variance": 0.8463867157196782,
+        "explained_variance_ratio": 0.06941266716219574,
+        "cumulative_variance": 0.9278467836438055
+      },
+      {
+        "PC": "PC6",
+        "explained_variance": 0.37279659427361583,
+        "explained_variance_ratio": 0.030573265667942,
+        "cumulative_variance": 0.9584200493117475
+      },
+      {
+        "PC": "PC7",
+        "explained_variance": 0.21958368141645282,
+        "explained_variance_ratio": 0.018008185512989494,
+        "cumulative_variance": 0.9764282348247371
+      },
+      {
+        "PC": "PC8",
+        "explained_variance": 0.15278625705110893,
+        "explained_variance_ratio": 0.012530089863979816,
+        "cumulative_variance": 0.9889583246887169
+      },
+      {
+        "PC": "PC9",
+        "explained_variance": 0.05335542683515281,
+        "explained_variance_ratio": 0.004375709608173902,
+        "cumulative_variance": 0.9933340342968908
+      },
+      {
+        "PC": "PC10",
+        "explained_variance": 0.04056164081081121,
+        "explained_variance_ratio": 0.0033264837701987987,
+        "cumulative_variance": 0.9966605180670897
+      },
+      {
+        "PC": "PC11",
+        "explained_variance": 0.02846787505387583,
+        "explained_variance_ratio": 0.0023346670017728825,
+        "cumulative_variance": 0.9989951850688625
+      },
+      {
+        "PC": "PC12",
+        "explained_variance": 0.012252259482906825,
+        "explained_variance_ratio": 0.00100481493113786,
+        "cumulative_variance": 1.0000000000000004
+      }
+    ],
+    "top_loading_features": {
+      "PC1": [
+        {
+          "feature": "KEGG_map03430",
+          "loading": 0.43014788493690526
+        },
+        {
+          "feature": "KEGG_map03440",
+          "loading": 0.41421656125938433
+        },
+        {
+          "feature": "KEGG_map02010",
+          "loading": 0.3797269133872828
+        },
+        {
+          "feature": "KEGG_map02020",
+          "loading": 0.3387092711036918
+        },
+        {
+          "feature": "KEGG_map00190",
+          "loading": 0.2903809508626859
+        },
+        {
+          "feature": "KEGG_map00010",
+          "loading": 0.2652381334953795
+        },
+        {
+          "feature": "KEGG_map03420",
+          "loading": 0.2547519284154212
+        },
+        {
+          "feature": "KEGG_map03010",
+          "loading": 0.23767894637959305
+        },
+        {
+          "feature": "KEGG_map03410",
+          "loading": 0.20726427403191494
+        },
+        {
+          "feature": "KEGG_map00020",
+          "loading": -0.1785052865149695
+        }
+      ],
+      "PC2": [
+        {
+          "feature": "KEGG_map00480",
+          "loading": 0.4616769157791114
+        },
+        {
+          "feature": "KEGG_map00010",
+          "loading": -0.4081693510214084
+        },
+        {
+          "feature": "KEGG_map03410",
+          "loading": -0.37023931862263904
+        },
+        {
+          "feature": "KEGG_map03010",
+          "loading": -0.36243583099263715
+        },
+        {
+          "feature": "KEGG_map02020",
+          "loading": 0.3526124835973234
+        },
+        {
+          "feature": "KEGG_map00020",
+          "loading": -0.30418513629821453
+        },
+        {
+          "feature": "KEGG_map02010",
+          "loading": 0.2818856923726051
+        },
+        {
+          "feature": "KEGG_map03060",
+          "loading": -0.1659675038635901
+        },
+        {
+          "feature": "KEGG_map03440",
+          "loading": -0.12721867280621874
+        },
+        {
+          "feature": "KEGG_map03420",
+          "loading": 0.08149482075539001
+        }
+      ]
+    },
+    "genus_counts": {
+      "Bacillus": 37,
+      "Virgibacillus": 11,
+      "Micrococcus": 4,
+      "Priestia": 3,
+      "Alkalihalobacillus": 2,
+      "Cytobacillus": 2,
+      "Staphylococcus": 1,
+      "Brevibacillus": 1,
+      "Brevibacterium": 1,
+      "Oceanobacillus": 1
+    },
+    "spore_status_counts": {
+      "yes": 55,
+      "no": 8
+    },
+    "figures": [
+      "outputs/pca/KEGG/figures/PCA_PC1_PC2.png",
+      "outputs/pca/KEGG/figures/PCA_Scree_Plot.png"
+    ]
+  },
+  "Modules": {
+    "analysis_metadata": {
+      "feature_block": "Modules",
+      "isolates": 63,
+      "original_features": 13,
+      "features_used": 13,
+      "principal_components": 13,
+      "preprocessing": "StandardScaler",
+      "pc1_variance_percent": 41.8895,
+      "pc2_variance_percent": 18.4495,
+      "pc1_pc2_cumulative_percent": 60.339
+    },
+    "variance_explained": [
+      {
+        "PC": "PC1",
+        "explained_variance": 5.533465245182175,
+        "explained_variance_ratio": 0.4188948048855857,
+        "cumulative_variance": 0.4188948048855857
+      },
+      {
+        "PC": "PC2",
+        "explained_variance": 2.4371166240134787,
+        "explained_variance_ratio": 0.18449478716585546,
+        "cumulative_variance": 0.6033895920514412
+      },
+      {
+        "PC": "PC3",
+        "explained_variance": 1.711315530776156,
+        "explained_variance_ratio": 0.12955013786095437,
+        "cumulative_variance": 0.7329397299123955
+      },
+      {
+        "PC": "PC4",
+        "explained_variance": 1.6100693312856724,
+        "explained_variance_ratio": 0.12188559040257833,
+        "cumulative_variance": 0.8548253203149738
+      },
+      {
+        "PC": "PC5",
+        "explained_variance": 0.6716331274510329,
+        "explained_variance_ratio": 0.05084402185831993,
+        "cumulative_variance": 0.9056693421732938
+      },
+      {
+        "PC": "PC6",
+        "explained_variance": 0.39431760490920587,
+        "explained_variance_ratio": 0.029850661177497868,
+        "cumulative_variance": 0.9355200033507917
+      },
+      {
+        "PC": "PC7",
+        "explained_variance": 0.32177106776360914,
+        "explained_variance_ratio": 0.02435873773057846,
+        "cumulative_variance": 0.9598787410813702
+      },
+      {
+        "PC": "PC8",
+        "explained_variance": 0.31185926560193167,
+        "explained_variance_ratio": 0.023608393732991156,
+        "cumulative_variance": 0.9834871348143613
+      },
+      {
+        "PC": "PC9",
+        "explained_variance": 0.1395216922676254,
+        "explained_variance_ratio": 0.010562081710125484,
+        "cumulative_variance": 0.9940492165244869
+      },
+      {
+        "PC": "PC10",
+        "explained_variance": 0.04314264617400192,
+        "explained_variance_ratio": 0.0032659878666521586,
+        "cumulative_variance": 0.997315204391139
+      },
+      {
+        "PC": "PC11",
+        "explained_variance": 0.02018733632204821,
+        "explained_variance_ratio": 0.0015282232624749556,
+        "cumulative_variance": 0.9988434276536139
+      },
+      {
+        "PC": "PC12",
+        "explained_variance": 0.015277947607907204,
+        "explained_variance_ratio": 0.001156572346386137,
+        "cumulative_variance": 1.0
+      },
+      {
+        "PC": "PC13",
+        "explained_variance": 7.105546400677021e-32,
+        "explained_variance_ratio": 5.379046115286632e-33,
+        "cumulative_variance": 1.0
+      }
+    ],
+    "top_loading_features": {
+      "PC1": [
+        {
+          "feature": "MODULE_M00082",
+          "loading": 0.41230060888070263
+        },
+        {
+          "feature": "MODULE_M00149",
+          "loading": -0.41186905522225625
+        },
+        {
+          "feature": "MODULE_M00083",
+          "loading": 0.3859143151931528
+        },
+        {
+          "feature": "MODULE_M00004",
+          "loading": 0.373083481564323
+        },
+        {
+          "feature": "MODULE_M00153",
+          "loading": 0.35699389153594674
+        },
+        {
+          "feature": "MODULE_M00307",
+          "loading": -0.24955008083196362
+        },
+        {
+          "feature": "MODULE_M00155",
+          "loading": 0.24144863399090938
+        },
+        {
+          "feature": "MODULE_M00009",
+          "loading": -0.2413997119681413
+        },
+        {
+          "feature": "MODULE_M00565",
+          "loading": -0.18041318850044485
+        },
+        {
+          "feature": "MODULE_M00001",
+          "loading": -0.17469388126748503
+        }
+      ],
+      "PC2": [
+        {
+          "feature": "MODULE_M00151",
+          "loading": 0.6010060960454522
+        },
+        {
+          "feature": "MODULE_M00115",
+          "loading": 0.5530322618486074
+        },
+        {
+          "feature": "MODULE_M00155",
+          "loading": 0.5033461858730692
+        },
+        {
+          "feature": "MODULE_M00144",
+          "loading": 0.1320074152163884
+        },
+        {
+          "feature": "MODULE_M00565",
+          "loading": 0.11202450556283149
+        },
+        {
+          "feature": "MODULE_M00307",
+          "loading": 0.09906339551171806
+        },
+        {
+          "feature": "MODULE_M00001",
+          "loading": 0.08684690166421377
+        },
+        {
+          "feature": "MODULE_M00004",
+          "loading": -0.085998858660943
+        },
+        {
+          "feature": "MODULE_M00082",
+          "loading": -0.07713952972901282
+        },
+        {
+          "feature": "MODULE_M00153",
+          "loading": -0.07524001804867005
+        }
+      ]
+    },
+    "genus_counts": {
+      "Bacillus": 37,
+      "Virgibacillus": 11,
+      "Micrococcus": 4,
+      "Priestia": 3,
+      "Alkalihalobacillus": 2,
+      "Cytobacillus": 2,
+      "Staphylococcus": 1,
+      "Brevibacillus": 1,
+      "Brevibacterium": 1,
+      "Oceanobacillus": 1
+    },
+    "spore_status_counts": {
+      "yes": 55,
+      "no": 8
+    },
+    "figures": [
+      "outputs/pca/Modules/figures/PCA_PC1_PC2.png",
+      "outputs/pca/Modules/figures/PCA_Scree_Plot.png"
+    ]
+  },
+  "Stress": {
+    "analysis_metadata": {
+      "feature_block": "Stress",
+      "isolates": 63,
+      "original_features": 13,
+      "features_used": 9,
+      "principal_components": 9,
+      "preprocessing": "StandardScaler",
+      "pc1_variance_percent": 44.1818,
+      "pc2_variance_percent": 27.5011,
+      "pc1_pc2_cumulative_percent": 71.6829
+    },
+    "variance_explained": [
+      {
+        "PC": "PC1",
+        "explained_variance": 4.040494456335704,
+        "explained_variance_ratio": 0.44181773596616186,
+        "cumulative_variance": 0.44181773596616186
+      },
+      {
+        "PC": "PC2",
+        "explained_variance": 2.5150244187715014,
+        "explained_variance_ratio": 0.2750114884723689,
+        "cumulative_variance": 0.7168292244385308
+      },
+      {
+        "PC": "PC3",
+        "explained_variance": 1.2521622819469442,
+        "explained_variance_ratio": 0.13692074335222323,
+        "cumulative_variance": 0.8537499677907541
+      },
+      {
+        "PC": "PC4",
+        "explained_variance": 0.6592751227488185,
+        "explained_variance_ratio": 0.07209004869563804,
+        "cumulative_variance": 0.9258400164863921
+      },
+      {
+        "PC": "PC5",
+        "explained_variance": 0.34324833263346505,
+        "explained_variance_ratio": 0.03753332737790978,
+        "cumulative_variance": 0.963373343864302
+      },
+      {
+        "PC": "PC6",
+        "explained_variance": 0.21530156305855136,
+        "explained_variance_ratio": 0.023542675325626438,
+        "cumulative_variance": 0.9869160191899284
+      },
+      {
+        "PC": "PC7",
+        "explained_variance": 0.05429775890033183,
+        "explained_variance_ratio": 0.005937321079048634,
+        "cumulative_variance": 0.9928533402689771
+      },
+      {
+        "PC": "PC8",
+        "explained_variance": 0.04413412502688902,
+        "explained_variance_ratio": 0.004825953706643952,
+        "cumulative_variance": 0.997679293975621
+      },
+      {
+        "PC": "PC9",
+        "explained_variance": 0.02122323090037246,
+        "explained_variance_ratio": 0.0023207060243793528,
+        "cumulative_variance": 1.0000000000000004
+      }
+    ],
+    "top_loading_features": {
+      "PC1": [
+        {
+          "feature": "STRESS_ahpC",
+          "loading": 0.4693334225264342
+        },
+        {
+          "feature": "STRESS_ahpF",
+          "loading": 0.4575236456986895
+        },
+        {
+          "feature": "STRESS_htpG",
+          "loading": 0.45284289037872405
+        },
+        {
+          "feature": "STRESS_katA",
+          "loading": 0.31685709967066333
+        },
+        {
+          "feature": "STRESS_mutS",
+          "loading": 0.28860940909604055
+        },
+        {
+          "feature": "STRESS_lon",
+          "loading": 0.2773710474818346
+        },
+        {
+          "feature": "STRESS_trxA",
+          "loading": -0.2453778921480092
+        },
+        {
+          "feature": "STRESS_clpB",
+          "loading": -0.2054706713227259
+        },
+        {
+          "feature": "STRESS_sspA",
+          "loading": 0.047692257434444094
+        }
+      ],
+      "PC2": [
+        {
+          "feature": "STRESS_lon",
+          "loading": 0.4876110067508962
+        },
+        {
+          "feature": "STRESS_clpB",
+          "loading": -0.47809285771910576
+        },
+        {
+          "feature": "STRESS_katA",
+          "loading": -0.47617750364073913
+        },
+        {
+          "feature": "STRESS_mutS",
+          "loading": 0.46774221243995223
+        },
+        {
+          "feature": "STRESS_ahpC",
+          "loading": -0.16640999731825357
+        },
+        {
+          "feature": "STRESS_ahpF",
+          "loading": -0.16491240499164034
+        },
+        {
+          "feature": "STRESS_sspA",
+          "loading": 0.12174730018676926
+        },
+        {
+          "feature": "STRESS_htpG",
+          "loading": -0.11657158626434283
+        },
+        {
+          "feature": "STRESS_trxA",
+          "loading": 0.06953563738880879
+        }
+      ]
+    },
+    "genus_counts": {
+      "Bacillus": 37,
+      "Virgibacillus": 11,
+      "Micrococcus": 4,
+      "Priestia": 3,
+      "Alkalihalobacillus": 2,
+      "Cytobacillus": 2,
+      "Staphylococcus": 1,
+      "Brevibacillus": 1,
+      "Brevibacterium": 1,
+      "Oceanobacillus": 1
+    },
+    "spore_status_counts": {
+      "yes": 55,
+      "no": 8
+    },
+    "figures": [
+      "outputs/pca/Stress/figures/PCA_PC1_PC2.png",
+      "outputs/pca/Stress/figures/PCA_Scree_Plot.png"
+    ]
+  },
+  "Panaroo": {
+    "analysis_metadata": {
+      "feature_block": "Panaroo",
+      "isolates": 63,
+      "original_features": 623,
+      "features_used": 623,
+      "principal_components": 62,
+      "preprocessing": "Centering only; no variance scaling",
+      "pc1_variance_percent": 27.2066,
+      "pc2_variance_percent": 15.4351,
+      "pc1_pc2_cumulative_percent": 42.6417
+    },
+    "variance_explained": [
+      {
+        "PC": "PC1",
+        "explained_variance": 14.465758543581885,
+        "explained_variance_ratio": 0.2720662015544479,
+        "cumulative_variance": 0.2720662015544479
+      },
+      {
+        "PC": "PC2",
+        "explained_variance": 8.206840398996905,
+        "explained_variance_ratio": 0.15435097215204935,
+        "cumulative_variance": 0.42641717370649723
+      },
+      {
+        "PC": "PC3",
+        "explained_variance": 6.24316791476074,
+        "explained_variance_ratio": 0.11741900537868208,
+        "cumulative_variance": 0.5438361790851793
+      },
+      {
+        "PC": "PC4",
+        "explained_variance": 3.188230064143264,
+        "explained_variance_ratio": 0.059962956012286045,
+        "cumulative_variance": 0.6037991350974654
+      },
+      {
+        "PC": "PC5",
+        "explained_variance": 1.8273238831981091,
+        "explained_variance_ratio": 0.034367576813454294,
+        "cumulative_variance": 0.6381667119109197
+      },
+      {
+        "PC": "PC6",
+        "explained_variance": 1.396919366156707,
+        "explained_variance_ratio": 0.026272700783929747,
+        "cumulative_variance": 0.6644394126948494
+      },
+      {
+        "PC": "PC7",
+        "explained_variance": 1.351193302356483,
+        "explained_variance_ratio": 0.02541270326270174,
+        "cumulative_variance": 0.6898521159575511
+      },
+      {
+        "PC": "PC8",
+        "explained_variance": 1.263753778663475,
+        "explained_variance_ratio": 0.023768175669819886,
+        "cumulative_variance": 0.7136202916273711
+      },
+      {
+        "PC": "PC9",
+        "explained_variance": 1.1775036231056437,
+        "explained_variance_ratio": 0.022146017237173393,
+        "cumulative_variance": 0.7357663088645444
+      },
+      {
+        "PC": "PC10",
+        "explained_variance": 1.1030323234975115,
+        "explained_variance_ratio": 0.020745390816639286,
+        "cumulative_variance": 0.7565116996811837
+      },
+      {
+        "PC": "PC11",
+        "explained_variance": 0.9298381414383177,
+        "explained_variance_ratio": 0.01748802390413261,
+        "cumulative_variance": 0.7739997235853163
+      },
+      {
+        "PC": "PC12",
+        "explained_variance": 0.8726308899779452,
+        "explained_variance_ratio": 0.01641209279693885,
+        "cumulative_variance": 0.7904118163822552
+      },
+      {
+        "PC": "PC13",
+        "explained_variance": 0.7448004382537913,
+        "explained_variance_ratio": 0.014007908782751075,
+        "cumulative_variance": 0.8044197251650063
+      },
+      {
+        "PC": "PC14",
+        "explained_variance": 0.736940688013613,
+        "explained_variance_ratio": 0.013860085743498101,
+        "cumulative_variance": 0.8182798109085043
+      },
+      {
+        "PC": "PC15",
+        "explained_variance": 0.6846225319958952,
+        "explained_variance_ratio": 0.012876106788147103,
+        "cumulative_variance": 0.8311559176966514
+      },
+      {
+        "PC": "PC16",
+        "explained_variance": 0.6136880101424487,
+        "explained_variance_ratio": 0.011541998669198123,
+        "cumulative_variance": 0.8426979163658496
+      },
+      {
+        "PC": "PC17",
+        "explained_variance": 0.6078507859368895,
+        "explained_variance_ratio": 0.011432214490757459,
+        "cumulative_variance": 0.854130130856607
+      },
+      {
+        "PC": "PC18",
+        "explained_variance": 0.6023494960698105,
+        "explained_variance_ratio": 0.011328748431008367,
+        "cumulative_variance": 0.8654588792876154
+      },
+      {
+        "PC": "PC19",
+        "explained_variance": 0.5743635343164615,
+        "explained_variance_ratio": 0.010802399654472215,
+        "cumulative_variance": 0.8762612789420876
+      },
+      {
+        "PC": "PC20",
+        "explained_variance": 0.5593731006461821,
+        "explained_variance_ratio": 0.01052046557296245,
+        "cumulative_variance": 0.8867817445150501
+      },
+      {
+        "PC": "PC21",
+        "explained_variance": 0.5442798567155833,
+        "explained_variance_ratio": 0.010236597877192383,
+        "cumulative_variance": 0.8970183423922424
+      },
+      {
+        "PC": "PC22",
+        "explained_variance": 0.5308550854128656,
+        "explained_variance_ratio": 0.009984110147353422,
+        "cumulative_variance": 0.9070024525395959
+      },
+      {
+        "PC": "PC23",
+        "explained_variance": 0.5079515864636687,
+        "explained_variance_ratio": 0.009553350298663775,
+        "cumulative_variance": 0.9165558028382597
+      },
+      {
+        "PC": "PC24",
+        "explained_variance": 0.4732372760934125,
+        "explained_variance_ratio": 0.008900457432136003,
+        "cumulative_variance": 0.9254562602703956
+      },
+      {
+        "PC": "PC25",
+        "explained_variance": 0.4425580681196025,
+        "explained_variance_ratio": 0.008323455157766044,
+        "cumulative_variance": 0.9337797154281616
+      },
+      {
+        "PC": "PC26",
+        "explained_variance": 0.431386837064299,
+        "explained_variance_ratio": 0.008113351111666644,
+        "cumulative_variance": 0.9418930665398283
+      },
+      {
+        "PC": "PC27",
+        "explained_variance": 0.4209561580560999,
+        "explained_variance_ratio": 0.00791717507230827,
+        "cumulative_variance": 0.9498102416121366
+      },
+      {
+        "PC": "PC28",
+        "explained_variance": 0.39943755986529267,
+        "explained_variance_ratio": 0.007512461883234143,
+        "cumulative_variance": 0.9573227034953707
+      },
+      {
+        "PC": "PC29",
+        "explained_variance": 0.37987043441715823,
+        "explained_variance_ratio": 0.007144451213072968,
+        "cumulative_variance": 0.9644671547084437
+      },
+      {
+        "PC": "PC30",
+        "explained_variance": 0.30001304263203254,
+        "explained_variance_ratio": 0.005642525324875142,
+        "cumulative_variance": 0.9701096800333189
+      },
+      {
+        "PC": "PC31",
+        "explained_variance": 0.2755021252017076,
+        "explained_variance_ratio": 0.005181533792229803,
+        "cumulative_variance": 0.9752912138255487
+      },
+      {
+        "PC": "PC32",
+        "explained_variance": 0.17958640511764812,
+        "explained_variance_ratio": 0.0033775892874179448,
+        "cumulative_variance": 0.9786688031129667
+      },
+      {
+        "PC": "PC33",
+        "explained_variance": 0.15895307425664373,
+        "explained_variance_ratio": 0.0029895258522474287,
+        "cumulative_variance": 0.9816583289652141
+      },
+      {
+        "PC": "PC34",
+        "explained_variance": 0.1159600408171535,
+        "explained_variance_ratio": 0.002180930073053041,
+        "cumulative_variance": 0.9838392590382672
+      },
+      {
+        "PC": "PC35",
+        "explained_variance": 0.09131967981503585,
+        "explained_variance_ratio": 0.0017175040174763824,
+        "cumulative_variance": 0.9855567630557436
+      },
+      {
+        "PC": "PC36",
+        "explained_variance": 0.08064516129032255,
+        "explained_variance_ratio": 0.0015167419420074918,
+        "cumulative_variance": 0.987073504997751
+      },
+      {
+        "PC": "PC37",
+        "explained_variance": 0.0803160517039062,
+        "explained_variance_ratio": 0.001510552180523385,
+        "cumulative_variance": 0.9885840571782745
+      },
+      {
+        "PC": "PC38",
+        "explained_variance": 0.07390187065945408,
+        "explained_variance_ratio": 0.0013899168285928856,
+        "cumulative_variance": 0.9899739740068674
+      },
+      {
+        "PC": "PC39",
+        "explained_variance": 0.06451612903225805,
+        "explained_variance_ratio": 0.0012133935536059936,
+        "cumulative_variance": 0.9911873675604733
+      },
+      {
+        "PC": "PC40",
+        "explained_variance": 0.06256723752081118,
+        "explained_variance_ratio": 0.001176739581457654,
+        "cumulative_variance": 0.992364107141931
+      },
+      {
+        "PC": "PC41",
+        "explained_variance": 0.06065821448311427,
+        "explained_variance_ratio": 0.0011408354396194391,
+        "cumulative_variance": 0.9935049425815504
+      },
+      {
+        "PC": "PC42",
+        "explained_variance": 0.04757998532105167,
+        "explained_variance_ratio": 0.0008948653357730947,
+        "cumulative_variance": 0.9943998079173235
+      },
+      {
+        "PC": "PC43",
+        "explained_variance": 0.04236778806118204,
+        "explained_variance_ratio": 0.0007968364141667408,
+        "cumulative_variance": 0.9951966443314902
+      },
+      {
+        "PC": "PC44",
+        "explained_variance": 0.036117779843997604,
+        "explained_variance_ratio": 0.0006792887591156414,
+        "cumulative_variance": 0.9958759330906058
+      },
+      {
+        "PC": "PC45",
+        "explained_variance": 0.032258064516129045,
+        "explained_variance_ratio": 0.0006066967768029971,
+        "cumulative_variance": 0.9964826298674089
+      },
+      {
+        "PC": "PC46",
+        "explained_variance": 0.032258064516129045,
+        "explained_variance_ratio": 0.0006066967768029971,
+        "cumulative_variance": 0.9970893266442119
+      },
+      {
+        "PC": "PC47",
+        "explained_variance": 0.029817352089695784,
+        "explained_variance_ratio": 0.0005607928335741747,
+        "cumulative_variance": 0.997650119477786
+      },
+      {
+        "PC": "PC48",
+        "explained_variance": 0.024001376763544767,
+        "explained_variance_ratio": 0.00045140829555958563,
+        "cumulative_variance": 0.9981015277733456
+      },
+      {
+        "PC": "PC49",
+        "explained_variance": 0.01901729648984474,
+        "explained_variance_ratio": 0.0003576697070007683,
+        "cumulative_variance": 0.9984591974803464
+      },
+      {
+        "PC": "PC50",
+        "explained_variance": 0.016129032258064523,
+        "explained_variance_ratio": 0.00030334838840149857,
+        "cumulative_variance": 0.9987625458687479
+      },
+      {
+        "PC": "PC51",
+        "explained_variance": 0.0161290322580645,
+        "explained_variance_ratio": 0.00030334838840149813,
+        "cumulative_variance": 0.9990658942571494
+      },
+      {
+        "PC": "PC52",
+        "explained_variance": 0.014806181917798238,
+        "explained_variance_ratio": 0.0002784687482348972,
+        "cumulative_variance": 0.9993443630053843
+      },
+      {
+        "PC": "PC53",
+        "explained_variance": 0.012264305317646211,
+        "explained_variance_ratio": 0.00023066214968425817,
+        "cumulative_variance": 0.9995750251550686
+      },
+      {
+        "PC": "PC54",
+        "explained_variance": 0.008021920338737743,
+        "explained_variance_ratio": 0.0001508730696117604,
+        "cumulative_variance": 0.9997258982246804
+      },
+      {
+        "PC": "PC55",
+        "explained_variance": 0.0077537445569268145,
+        "explained_variance_ratio": 0.00014582932675607968,
+        "cumulative_variance": 0.9998717275514365
+      },
+      {
+        "PC": "PC56",
+        "explained_variance": 0.005576924749946961,
+        "explained_variance_ratio": 0.0001048885703782361,
+        "cumulative_variance": 0.9999766161218148
+      },
+      {
+        "PC": "PC57",
+        "explained_variance": 0.0012433206833795374,
+        "explained_variance_ratio": 2.338387818530481e-05,
+        "cumulative_variance": 1.0
+      },
+      {
+        "PC": "PC58",
+        "explained_variance": 2.8528678448496477e-30,
+        "explained_variance_ratio": 5.3655597509571e-32,
+        "cumulative_variance": 1.0
+      },
+      {
+        "PC": "PC59",
+        "explained_variance": 7.228121595820659e-32,
+        "explained_variance_ratio": 1.3594362031026037e-33,
+        "cumulative_variance": 1.0
+      },
+      {
+        "PC": "PC60",
+        "explained_variance": 6.409862316346058e-32,
+        "explained_variance_ratio": 1.205541270194225e-33,
+        "cumulative_variance": 1.0
+      },
+      {
+        "PC": "PC61",
+        "explained_variance": 5.674805289745895e-32,
+        "explained_variance_ratio": 1.0672946842647637e-33,
+        "cumulative_variance": 1.0
+      },
+      {
+        "PC": "PC62",
+        "explained_variance": 5.674805289745895e-32,
+        "explained_variance_ratio": 1.0672946842647637e-33,
+        "cumulative_variance": 1.0
+      }
+    ],
+    "top_loading_features": {
+      "PC1": [
+        {
+          "feature": "PANAROO_group_32180",
+          "loading": 0.11446211118829917
+        },
+        {
+          "feature": "PANAROO_group_18355",
+          "loading": 0.11148006046861693
+        },
+        {
+          "feature": "PANAROO_group_18517",
+          "loading": 0.10917546884663817
+        },
+        {
+          "feature": "PANAROO_group_18600",
+          "loading": 0.10880979299133485
+        },
+        {
+          "feature": "PANAROO_dapB_1~~~dapB_2",
+          "loading": 0.10879095610028772
+        },
+        {
+          "feature": "PANAROO_menH_4~~~menH_5~~~menH_3~~~menH_2",
+          "loading": 0.10876981740982498
+        },
+        {
+          "feature": "PANAROO_gmuA_1~~~gmuA_2",
+          "loading": 0.1073399424757664
+        },
+        {
+          "feature": "PANAROO_group_17659",
+          "loading": 0.1073133790479188
+        },
+        {
+          "feature": "PANAROO_group_18375",
+          "loading": 0.10720824938914345
+        },
+        {
+          "feature": "PANAROO_group_18601",
+          "loading": 0.10352315064967405
+        }
+      ],
+      "PC2": [
+        {
+          "feature": "PANAROO_group_19218",
+          "loading": 0.13983226983639488
+        },
+        {
+          "feature": "PANAROO_bofA",
+          "loading": 0.11790365352206503
+        },
+        {
+          "feature": "PANAROO_group_18475",
+          "loading": 0.11334055801935555
+        },
+        {
+          "feature": "PANAROO_group_15911",
+          "loading": 0.10868165916509723
+        },
+        {
+          "feature": "PANAROO_group_15691",
+          "loading": 0.10818922007571159
+        },
+        {
+          "feature": "PANAROO_group_16307",
+          "loading": 0.10811511959150774
+        },
+        {
+          "feature": "PANAROO_yetM",
+          "loading": 0.10798327920582043
+        },
+        {
+          "feature": "PANAROO_group_14608",
+          "loading": 0.10783457838731467
+        },
+        {
+          "feature": "PANAROO_group_13124",
+          "loading": 0.10729871433929754
+        },
+        {
+          "feature": "PANAROO_group_13104",
+          "loading": 0.10659183294466568
+        }
+      ]
+    },
+    "genus_counts": {
+      "Bacillus": 37,
+      "Virgibacillus": 11,
+      "Micrococcus": 4,
+      "Priestia": 3,
+      "Alkalihalobacillus": 2,
+      "Cytobacillus": 2,
+      "Staphylococcus": 1,
+      "Brevibacillus": 1,
+      "Brevibacterium": 1,
+      "Oceanobacillus": 1
+    },
+    "spore_status_counts": {
+      "yes": 55,
+      "no": 8
+    },
+    "figures": [
+      "outputs/pca/Panaroo/figures/PCA_PC1_PC2.png",
+      "outputs/pca/Panaroo/figures/PCA_Scree_Plot.png"
+    ]
+  }
+}

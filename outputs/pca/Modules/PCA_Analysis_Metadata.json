@@ -1,0 +1,11 @@
+{
+    "feature_block": "Modules",
+    "isolates": 63,
+    "original_features": 13,
+    "features_used": 13,
+    "principal_components": 13,
+    "preprocessing": "StandardScaler",
+    "pc1_variance_percent": 41.8895,
+    "pc2_variance_percent": 18.4495,
+    "pc1_pc2_cumulative_percent": 60.339
+}

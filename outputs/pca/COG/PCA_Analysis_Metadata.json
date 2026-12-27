@@ -1,0 +1,11 @@
+{
+    "feature_block": "COG",
+    "isolates": 63,
+    "original_features": 23,
+    "features_used": 23,
+    "principal_components": 23,
+    "preprocessing": "StandardScaler",
+    "pc1_variance_percent": 39.8814,
+    "pc2_variance_percent": 20.6031,
+    "pc1_pc2_cumulative_percent": 60.4845
+}

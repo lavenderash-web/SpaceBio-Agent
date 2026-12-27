@@ -1,0 +1,11 @@
+{
+    "feature_block": "Stress",
+    "isolates": 63,
+    "original_features": 13,
+    "features_used": 9,
+    "principal_components": 9,
+    "preprocessing": "StandardScaler",
+    "pc1_variance_percent": 44.1818,
+    "pc2_variance_percent": 27.5011,
+    "pc1_pc2_cumulative_percent": 71.6829
+}

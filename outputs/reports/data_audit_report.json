@@ -1,0 +1,73 @@
+{
+    "project": "SpaceBio-Agent",
+    "status": "passed",
+    "metadata": {
+        "isolates": 63,
+        "genera": 10,
+        "spore_forming_distribution": {
+            "yes": 55,
+            "no": 8
+        },
+        "genus_distribution": {
+            "Bacillus": 37,
+            "Virgibacillus": 11,
+            "Micrococcus": 4,
+            "Priestia": 3,
+            "Alkalihalobacillus": 2,
+            "Cytobacillus": 2,
+            "Staphylococcus": 1,
+            "Brevibacillus": 1,
+            "Brevibacterium": 1,
+            "Oceanobacillus": 1
+        }
+    },
+    "feature_matrices": {
+        "COG": {
+            "file": "COG_Feature_Matrix.csv",
+            "isolates": 63,
+            "features": 23,
+            "missing_values": 0,
+            "constant_features": 0
+        },
+        "KEGG": {
+            "file": "KEGG_Feature_Matrix.csv",
+            "isolates": 63,
+            "features": 12,
+            "missing_values": 0,
+            "constant_features": 0
+        },
+        "Modules": {
+            "file": "Modules_Feature_Matrix.csv",
+            "isolates": 63,
+            "features": 13,
+            "missing_values": 0,
+            "constant_features": 0
+        },
+        "Stress": {
+            "file": "Stress_Feature_Matrix.csv",
+            "isolates": 63,
+            "features": 13,
+            "missing_values": 0,
+            "constant_features": 0
+        },
+        "Panaroo": {
+            "file": "Panaroo_Feature_Matrix.csv",
+            "isolates": 63,
+            "features": 59762,
+            "missing_values": 0,
+            "constant_features": 0
+        },
+        "Integrated": {
+            "file": "Integrated_Feature_Matrix.csv",
+            "isolates": 63,
+            "features": 17868,
+            "missing_values": 0,
+            "constant_features": 0
+        }
+    },
+    "warnings": [
+        "Spore-forming status is strongly confounded with genus.",
+        "Only eight non-spore-forming isolates are available.",
+        "Predictive performance must be treated as exploratory."
+    ]
+}

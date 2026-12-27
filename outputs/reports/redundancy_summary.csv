@@ -1,0 +1,5 @@
+block,total_features,unique_patterns,duplicate_groups,constant_features,rare_features_le_10_percent,common_features_ge_90_percent,features_with_variation
+Stress,13,9,2,0,0,6,13
+Modules,13,13,0,0,1,11,13
+Panaroo,59762,623,393,0,44724,0,59762
+Integrated,17868,473,232,0,2770,49,17868

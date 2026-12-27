@@ -1,0 +1,11 @@
+{
+    "feature_block": "KEGG",
+    "isolates": 63,
+    "original_features": 12,
+    "features_used": 12,
+    "principal_components": 12,
+    "preprocessing": "StandardScaler",
+    "pc1_variance_percent": 41.067,
+    "pc2_variance_percent": 22.5551,
+    "pc1_pc2_cumulative_percent": 63.622
+}

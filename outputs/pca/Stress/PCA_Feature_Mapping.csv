@@ -1,0 +1,14 @@
+original_feature,pca_feature,is_representative
+STRESS_clpB,STRESS_clpB,True
+STRESS_htpG,STRESS_htpG,True
+STRESS_lon,STRESS_lon,True
+STRESS_mutS,STRESS_mutS,True
+STRESS_katA,STRESS_katA,True
+STRESS_ahpC,STRESS_ahpC,True
+STRESS_ahpF,STRESS_ahpF,True
+STRESS_trxA,STRESS_trxA,True
+STRESS_sigB,STRESS_mutS,False
+STRESS_ctsR,STRESS_mutS,False
+STRESS_spo0A,STRESS_lon,False
+STRESS_spoIIE,STRESS_lon,False
+STRESS_sspA,STRESS_sspA,True

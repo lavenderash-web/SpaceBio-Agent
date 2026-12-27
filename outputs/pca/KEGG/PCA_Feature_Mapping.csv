@@ -1,0 +1,13 @@
+original_feature,pca_feature,is_representative
+KEGG_map03010,KEGG_map03010,True
+KEGG_map03060,KEGG_map03060,True
+KEGG_map02020,KEGG_map02020,True
+KEGG_map02010,KEGG_map02010,True
+KEGG_map03440,KEGG_map03440,True
+KEGG_map03430,KEGG_map03430,True
+KEGG_map03410,KEGG_map03410,True
+KEGG_map03420,KEGG_map03420,True
+KEGG_map00480,KEGG_map00480,True
+KEGG_map00190,KEGG_map00190,True
+KEGG_map00010,KEGG_map00010,True
+KEGG_map00020,KEGG_map00020,True

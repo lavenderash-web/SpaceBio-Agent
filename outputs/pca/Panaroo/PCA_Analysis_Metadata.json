@@ -1,0 +1,11 @@
+{
+    "feature_block": "Panaroo",
+    "isolates": 63,
+    "original_features": 623,
+    "features_used": 623,
+    "principal_components": 62,
+    "preprocessing": "Centering only; no variance scaling",
+    "pc1_variance_percent": 27.2066,
+    "pc2_variance_percent": 15.4351,
+    "pc1_pc2_cumulative_percent": 42.6417
+}

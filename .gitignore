@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Agent Scientist installation (installed separately)
+sci-hermes-lab/
+
+# Raw genome data
+data/raw/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.exampleoutputs/pca/PCA_Contact_Sheet.png

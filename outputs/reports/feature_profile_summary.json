@@ -1,0 +1,129 @@
+{
+    "project": "SpaceBio-Agent",
+    "analysis": "Feature profiling and exploratory group comparison",
+    "test": "Mann-Whitney U",
+    "multiple_testing_correction": "Benjamini-Hochberg",
+    "interpretation_warning": "Spore-forming status is strongly confounded with genus. Associations are exploratory and are not causal evidence.",
+    "blocks": {
+        "COG": {
+            "features": 23,
+            "isolates": 63,
+            "spore_forming_n": 55,
+            "non_spore_forming_n": 8,
+            "candidates_q_below_0.05": 16,
+            "top_features": [
+                "COG_G",
+                "COG_E",
+                "COG_Z",
+                "COG_S",
+                "COG_H",
+                "COG_N",
+                "COG_L",
+                "COG_F",
+                "COG_I",
+                "COG_C"
+            ],
+            "output_file": "outputs/reports/feature_profiles/COG_feature_profile.csv"
+        },
+        "KEGG": {
+            "features": 12,
+            "isolates": 63,
+            "spore_forming_n": 55,
+            "non_spore_forming_n": 8,
+            "candidates_q_below_0.05": 8,
+            "top_features": [
+                "KEGG_map00020",
+                "KEGG_map02010",
+                "KEGG_map02020",
+                "KEGG_map03010",
+                "KEGG_map03060",
+                "KEGG_map03440",
+                "KEGG_map00190",
+                "KEGG_map00010",
+                "KEGG_map03430",
+                "KEGG_map03420"
+            ],
+            "output_file": "outputs/reports/feature_profiles/KEGG_feature_profile.csv"
+        },
+        "Modules": {
+            "features": 13,
+            "isolates": 63,
+            "spore_forming_n": 55,
+            "non_spore_forming_n": 8,
+            "candidates_q_below_0.05": 12,
+            "top_features": [
+                "MODULE_M00155",
+                "MODULE_M00082",
+                "MODULE_M00149",
+                "MODULE_M00153",
+                "MODULE_M00004",
+                "MODULE_M00009",
+                "MODULE_M00083",
+                "MODULE_M00001",
+                "MODULE_M00151",
+                "MODULE_M00307"
+            ],
+            "output_file": "outputs/reports/feature_profiles/Modules_feature_profile.csv"
+        },
+        "Stress": {
+            "features": 13,
+            "isolates": 63,
+            "spore_forming_n": 55,
+            "non_spore_forming_n": 8,
+            "candidates_q_below_0.05": 8,
+            "top_features": [
+                "STRESS_lon",
+                "STRESS_spo0A",
+                "STRESS_spoIIE",
+                "STRESS_mutS",
+                "STRESS_sigB",
+                "STRESS_ctsR",
+                "STRESS_clpB",
+                "STRESS_htpG",
+                "STRESS_ahpC",
+                "STRESS_ahpF"
+            ],
+            "output_file": "outputs/reports/feature_profiles/Stress_feature_profile.csv"
+        },
+        "Panaroo": {
+            "features": 59762,
+            "isolates": 63,
+            "spore_forming_n": 55,
+            "non_spore_forming_n": 8,
+            "candidates_q_below_0.05": 15395,
+            "top_features": [
+                "PANAROO_group_35618",
+                "PANAROO_group_35617",
+                "PANAROO_group_35616",
+                "PANAROO_treZ",
+                "PANAROO_group_35615",
+                "PANAROO_group_35612",
+                "PANAROO_group_35611",
+                "PANAROO_group_35610",
+                "PANAROO_group_35609",
+                "PANAROO_group_35608"
+            ],
+            "output_file": "outputs/reports/feature_profiles/Panaroo_feature_profile.csv"
+        },
+        "Integrated": {
+            "features": 17868,
+            "isolates": 63,
+            "spore_forming_n": 55,
+            "non_spore_forming_n": 8,
+            "candidates_q_below_0.05": 1999,
+            "top_features": [
+                "MODULE_M00155",
+                "STRESS_lon",
+                "STRESS_spo0A",
+                "STRESS_spoIIE",
+                "MODULE_M00082",
+                "STRESS_mutS",
+                "STRESS_sigB",
+                "STRESS_ctsR",
+                "PANAROO_group_35618",
+                "PANAROO_group_35617"
+            ],
+            "output_file": "outputs/reports/feature_profiles/Integrated_feature_profile.csv"
+        }
+    }
+}

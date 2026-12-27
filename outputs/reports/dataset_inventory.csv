@@ -1,0 +1,7 @@
+dataset,file,isolates,features,matches_metadata,missing_values,duplicate_columns
+COG,data/processed/COG_Feature_Matrix.csv,63,23,True,0,0
+KEGG,data/processed/KEGG_Feature_Matrix.csv,63,12,True,0,0
+Modules,data/processed/Modules_Feature_Matrix.csv,63,13,True,0,0
+Stress,data/processed/Stress_Feature_Matrix.csv,63,13,True,0,4
+Panaroo_original,data/processed/Panaroo_Feature_Matrix.csv,63,59762,True,0,59139
+Panaroo_reduced,outputs/reports/Panaroo_Unique_Pattern_Matrix.csv,63,623,True,0,0
