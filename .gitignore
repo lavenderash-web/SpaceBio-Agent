@@ -230,4 +230,5 @@ data/raw/
 # Local credentials and configuration
 .env
 .env.*
-!.env.exampleoutputs/pca/PCA_Contact_Sheet.png
+!.env.example
+outputs/pca/PCA_Contact_Sheet.png
