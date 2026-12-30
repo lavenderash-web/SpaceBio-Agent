@@ -5,5 +5,30 @@
     "backend": "landlock",
     "abi": 4
   },
-  "tools": {}
+  "tools": {
+    "spacebio_inspect_feature_qc": {
+      "script": "src/agent_tools/tools/inspect_feature_qc.py",
+      "sha256": "57ffe415d322504e0d5108bba0536d7c0cbd1579f47b59d6d46125bd8e13f56b",
+      "timeout_seconds": 300,
+      "enabled": true
+    },
+    "spacebio_inspect_matrix": {
+      "script": "src/agent_tools/tools/inspect_matrix.py",
+      "sha256": "59801c900be9aecd16b67bff7e2a013320c14d547300e37a24e811e88ef8d318",
+      "timeout_seconds": 300,
+      "enabled": true
+    },
+    "spacebio_summarize_pca_loadings": {
+      "script": "src/agent_tools/tools/summarize_pca_loadings.py",
+      "sha256": "f82a5a8c30798b8fd9e507c2a5ac76cf04e5d14ac1bbb10f932c08262d2c8c80",
+      "timeout_seconds": 300,
+      "enabled": true
+    },
+    "spacebio_validate_panaroo_reduction": {
+      "script": "src/agent_tools/tools/validate_panaroo_reduction.py",
+      "sha256": "01327a99671e323eb7c7d7c498e69f4697718d2981dee6f92f8cb4a58a50fc6c",
+      "timeout_seconds": 300,
+      "enabled": true
+    }
+  }
 }
