@@ -1,0 +1,133 @@
+
+import json
+
+
+EXPECTED_TOOLS = {
+    "spacebio_inspect_matrix": "inspect_matrix",
+    "spacebio_inspect_feature_qc": "inspect_feature_qc",
+    "spacebio_summarize_pca_loadings": "summarize_pca_loadings",
+    "spacebio_validate_panaroo_reduction": "validate_panaroo_reduction",
+}
+
+
+class EvidenceSynthesisError(RuntimeError):
+    pass
+
+
+def _parse_tool_output(tool_name, execution):
+    if tool_name not in EXPECTED_TOOLS:
+        raise EvidenceSynthesisError(
+            "Unrecognized tool: " + str(tool_name)
+        )
+
+    if not isinstance(execution, dict):
+        raise EvidenceSynthesisError(
+            "Malformed execution result for " + tool_name
+        )
+
+    if execution.get("ok") is not True:
+        raise EvidenceSynthesisError(
+            "Tool execution failed: " + tool_name
+        )
+
+    if execution.get("status") != "ok":
+        raise EvidenceSynthesisError(
+            "Tool runner did not report success: " + tool_name
+        )
+
+    if execution.get("returncode") != 0:
+        raise EvidenceSynthesisError(
+            "Tool returned a non-zero exit code: " + tool_name
+        )
+
+    stdout = execution.get("stdout")
+
+    if not isinstance(stdout, str) or not stdout.strip():
+        raise EvidenceSynthesisError(
+            "Tool returned empty output: " + tool_name
+        )
+
+    try:
+        result = json.loads(stdout)
+    except json.JSONDecodeError as exc:
+        raise EvidenceSynthesisError(
+            "Tool returned invalid JSON: " + tool_name
+        ) from exc
+
+    if not isinstance(result, dict):
+        raise EvidenceSynthesisError(
+            "Tool output must be a JSON object: " + tool_name
+        )
+
+    expected_internal_name = EXPECTED_TOOLS[tool_name]
+
+    if result.get("tool") != expected_internal_name:
+        raise EvidenceSynthesisError(
+            "Tool identity mismatch: " + tool_name
+        )
+
+    if result.get("status") != "ok":
+        raise EvidenceSynthesisError(
+            "Tool-level validation did not pass: " + tool_name
+        )
+
+    return result
+
+
+def synthesize_evidence(context, tool_results):
+    if not isinstance(context, dict):
+        raise EvidenceSynthesisError(
+            "Research context must be a validated dictionary."
+        )
+
+    if not isinstance(tool_results, dict):
+        raise EvidenceSynthesisError(
+            "Tool results must be supplied as a dictionary."
+        )
+
+    if not context.get("scientific_constraints"):
+        raise EvidenceSynthesisError(
+            "Scientific constraints are missing."
+        )
+
+    parsed_results = {}
+
+    for tool_name, execution in tool_results.items():
+        parsed_results[tool_name] = _parse_tool_output(
+            tool_name,
+            execution,
+        )
+
+    existing_evidence = {
+        "data_audit": context["data_audit"],
+        "feature_profile": context["feature_profile"],
+        "pca_evidence": context["pca_evidence"],
+        "dataset_inventory": context["dataset_inventory"],
+        "genus_variance_decomposition": (
+            context["genus_variance_decomposition"]
+        ),
+        "pca_group_descriptives": (
+            context["pca_group_descriptives"]
+        ),
+        "pca_group_exploratory_tests": (
+            context["pca_group_exploratory_tests"]
+        ),
+        "redundancy_summary": context["redundancy_summary"],
+        "panaroo_pattern_mapping": (
+            context["panaroo_pattern_mapping"]
+        ),
+    }
+
+    if set(parsed_results) == {"spacebio_summarize_pca_loadings"}:
+        existing_evidence.pop("pca_evidence")
+
+    return {
+        "status": "evidence_ready",
+        "project": context["project"],
+        "existing_evidence": existing_evidence,
+        "tool_evidence": parsed_results,
+        "scientific_constraints": list(
+            context["scientific_constraints"]
+        ),
+        "interpretation_status": "not_performed",
+    }

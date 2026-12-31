@@ -1,6 +1,7 @@
 """MCP v2 adapter for the secure SpaceBio-Agent tool registry."""
 
 import asyncio
+from src.agent.orchestrator import investigate
 from typing import Any
 
 from mcp.server import MCPServer
@@ -50,6 +51,17 @@ def summarize_pca_loadings() -> dict[str, Any]:
 def validate_panaroo_reduction() -> dict[str, Any]:
     return run_registered_tool("spacebio_validate_panaroo_reduction")
 
+@server.tool(
+    name="spacebio_investigate",
+    description=(
+        "Investigate a bioinformatics research question using "
+        "the controlled question router, validated research context, "
+        "registered secure tools and scientific evidence packaging. "
+        "Unsupported questions are rejected."
+    ),
+)
+def investigate_question(question: str) -> dict[str, Any]:
+    return investigate(question)
 
 async def main() -> None:
     await server.run_stdio_async()
