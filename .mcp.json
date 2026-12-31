@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "spacebioAgent": {
+      "type": "stdio",
+      "command": "./.venv/bin/python",
+      "args": [
+        "-m",
+        "src.agent_tools.mcp_server"
+      ],
+      "tools": [
+        "spacebio_inspect_matrix",
+        "spacebio_inspect_feature_qc",
+        "spacebio_summarize_pca_loadings",
+        "spacebio_validate_panaroo_reduction"
+      ]
+    }
+  }
+}
