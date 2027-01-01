@@ -207,6 +207,103 @@ class SummarizePcaLoadingsTests(unittest.TestCase):
         self.assertEqual(pc1["top_positive"], [{"feature": "g", "loading": 1.0}])
         self.assertEqual(result["status"], "validation_failed")
 
+    def test_rejects_empty_loading_matrix(self):
+        empty = pd.DataFrame({
+            "feature": [],
+            "PC1": [],
+            "PC2": [],
+        })
+        result = run_summary({"COG": empty})
+        block = result["blocks"]["COG"]
+
+        self.assertNotEqual(block["validation_status"], "valid")
+        self.assertEqual(result["status"], "validation_failed")
+
+    def test_rejects_negative_explained_variance(self):
+        explained = valid_explained_variance()
+        explained["explained_variance"] = [-0.01, 1.0]
+
+        result = run_summary(explained={"COG": explained})
+
+        self.assertEqual(
+            result["blocks"]["COG"]["validation_status"],
+            "validation_failed",
+        )
+        self.assertEqual(result["status"], "validation_failed")
+
+    def test_rejects_explained_variance_ratios_outside_zero_to_one(self):
+        invalid_ratios = (
+            [-0.01, 0.3],
+            [0.6, 1.01],
+        )
+        for ratios in invalid_ratios:
+            with self.subTest(ratios=ratios):
+                explained = valid_explained_variance()
+                explained["explained_variance_ratio"] = ratios
+                result = run_summary(explained={"COG": explained})
+
+                self.assertEqual(
+                    result["blocks"]["COG"]["validation_status"],
+                    "validation_failed",
+                )
+                self.assertEqual(result["status"], "validation_failed")
+
+    def test_rejects_cumulative_variance_outside_zero_to_one(self):
+        invalid_cumulative = (
+            [-0.01, 0.3],
+            [0.6, 1.01],
+        )
+        for cumulative in invalid_cumulative:
+            with self.subTest(cumulative=cumulative):
+                explained = valid_explained_variance()
+                explained["cumulative_variance"] = cumulative
+                result = run_summary(explained={"COG": explained})
+
+                self.assertEqual(
+                    result["blocks"]["COG"]["validation_status"],
+                    "validation_failed",
+                )
+                self.assertEqual(result["status"], "validation_failed")
+
+    def test_rejects_decreasing_cumulative_variance(self):
+        explained = valid_explained_variance()
+        explained["cumulative_variance"] = [0.6, 0.5]
+
+        result = run_summary(explained={"COG": explained})
+
+        self.assertEqual(
+            result["blocks"]["COG"]["validation_status"],
+            "validation_failed",
+        )
+        self.assertEqual(result["status"], "validation_failed")
+
+    def test_rejects_cumulative_variance_inconsistent_with_ratio_sum(self):
+        explained = valid_explained_variance()
+        explained["cumulative_variance"] = [0.6, 0.8]
+
+        result = run_summary(explained={"COG": explained})
+
+        self.assertEqual(
+            result["blocks"]["COG"]["validation_status"],
+            "validation_failed",
+        )
+        self.assertEqual(result["status"], "validation_failed")
+
+    def test_accepts_fractional_variance_with_rounding_within_tolerance(self):
+        explained = pd.DataFrame({
+            "PC": ["PC1", "PC2"],
+            "explained_variance": [0.123456789, 0.234567891],
+            "explained_variance_ratio": [0.123456789, 0.234567891],
+            "cumulative_variance": [0.123456789, 0.358024684],
+        })
+
+        result = run_summary(explained={"COG": explained})
+        block = result["blocks"]["COG"]
+
+        self.assertTrue(block["explained_variance_validation"]["valid"])
+        self.assertEqual(block["validation_status"], "valid")
+        self.assertEqual(result["status"], "ok")
+
     def test_missing_and_malformed_loading_files_are_reported_per_block(self):
         missing_path = "outputs/pca/COG/PCA_Loadings.csv"
         malformed = pd.DataFrame({"feature": ["a"], "PC1": [1.0]})

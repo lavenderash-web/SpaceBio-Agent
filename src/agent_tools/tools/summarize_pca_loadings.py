@@ -158,6 +158,67 @@ def _validate_explained_variance(frame, relative_path):
             if column in indexed.columns:
                 entry[column] = _finite_number(indexed.loc[component, column])
         values[component] = entry
+
+    semantic_invalid = False
+    ordered_components = sorted(
+        pc_names,
+        key=lambda component: (
+            int(component[2:])
+            if component.startswith("PC") and component[2:].isdigit()
+            else float("inf"),
+            component,
+        ),
+    )
+    cumulative_values = []
+    running_sum = 0.0
+    running_sum_valid = True
+    for component in ordered_components:
+        explained_variance = _finite_number(
+            indexed.loc[component, "explained_variance"]
+        )
+        ratio = _finite_number(
+            indexed.loc[component, "explained_variance_ratio"]
+        )
+        cumulative = _finite_number(
+            indexed.loc[component, "cumulative_variance"]
+        )
+
+        if explained_variance is not None and explained_variance < 0:
+            semantic_invalid = True
+        if ratio is not None and not 0 <= ratio <= 1:
+            semantic_invalid = True
+        if cumulative is not None:
+            if not 0 <= cumulative <= 1:
+                semantic_invalid = True
+            cumulative_values.append(cumulative)
+
+        if ratio is None:
+            running_sum_valid = False
+        elif running_sum_valid:
+            running_sum += ratio
+
+        if (
+            running_sum_valid
+            and cumulative is not None
+            and not math.isclose(
+                cumulative,
+                running_sum,
+                rel_tol=1e-8,
+                abs_tol=1e-8,
+            )
+        ):
+            semantic_invalid = True
+
+    if any(
+        following < preceding
+        for preceding, following in zip(
+            cumulative_values,
+            cumulative_values[1:],
+        )
+    ):
+        semantic_invalid = True
+
+    validation["valid"] = validation["valid"] and not semantic_invalid
     return values, validation
 
 
@@ -220,6 +281,10 @@ def summarize_pca_loadings():
         try:
             frame = _read_csv(loading_path, ["feature"])
             frame = _validate_feature_names(frame)
+            if frame.empty:
+                raise RuntimeError(
+                    "Malformed loading matrix: no features"
+                )
             if "PC1" not in frame.columns or "PC2" not in frame.columns:
                 raise RuntimeError(
                     "Malformed PCA loading file %s: required PC1 and PC2 columns"
