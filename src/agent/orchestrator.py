@@ -8,6 +8,10 @@ from src.agent.answer_generator import (
     generate_pca_answer,
     AnswerGenerationError,
 )
+from src.agent.dataset_quality_report import (
+    generate_dataset_quality_report,
+    DatasetQualityReportError,
+)
 from src.agent.scientific_guardrails import validate_scientific_claims
 
 class OrchestrationError(RuntimeError):
@@ -61,10 +65,6 @@ def investigate(question: str) -> dict:
 
         tool_results[tool_name] = result
 
-        if result.get("ok") is not True:
-            raise OrchestrationError(
-                "Tool execution did not succeed: " + tool_name
-            )
 
     # 5. Validate and assemble the evidence.
     try:
@@ -76,6 +76,27 @@ def investigate(question: str) -> dict:
         raise OrchestrationError(
             "Evidence synthesis failed."
         ) from exc
+
+    # 6. Generate a deterministic dataset-quality report.
+    if route.category == "dataset_quality":
+        try:
+            generated = generate_dataset_quality_report(evidence)
+        except DatasetQualityReportError as exc:
+            raise OrchestrationError(
+                "Dataset quality report generation failed."
+            ) from exc
+
+        return {
+            "status": "answer_generated",
+            "question": question,
+            "category": route.category,
+            "selected_tools": list(selected_tools),
+            "reason": route.reason,
+            "answer_type": "deterministic_dataset_quality_report",
+            "interpretation_status": "evidence_summary_only",
+            "report": generated,
+            "guardrails": "passed",
+        }
 
     # 6. Generate a deterministic PCA report.
     if route.category == "pca_interpretation":

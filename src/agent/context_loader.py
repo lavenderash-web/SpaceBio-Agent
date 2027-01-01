@@ -11,6 +11,7 @@ DEFAULT_CONTEXT = (
 
 REQUIRED_SECTIONS = {
     "project": dict,
+    "cohort_summary": dict,
     "data_audit": dict,
     "feature_profile": dict,
     "pca_evidence": dict,

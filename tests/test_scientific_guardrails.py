@@ -210,6 +210,16 @@ class TestScientificGuardrails(unittest.TestCase):
         )
         self.assertFalse(result["valid"])
 
+    def test_accept_not_a_causal_analysis_limitation(self):
+        text = (
+            "This is a deterministic summary of reported evidence, "
+            "not a causal analysis or an independently validated "
+            "biological interpretation."
+        )
+
+        result = validate_scientific_claims(text)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["violations"], [])
 
     # Input validation
 

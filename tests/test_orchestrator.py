@@ -10,16 +10,18 @@ from src.agent.orchestrator import (
 
 class TestOrchestrator(unittest.TestCase):
 
+    @patch("src.agent.orchestrator.generate_dataset_quality_report")
     @patch("src.agent.orchestrator.run_registered_tool")
     @patch("src.agent.orchestrator.synthesize_evidence")
     @patch("src.agent.orchestrator.select_tools")
     @patch("src.agent.orchestrator.load_research_context")
-    def test_successful_investigation(
+    def test_successful_dataset_quality_report_generation(
         self,
         mock_context,
         mock_selector,
         mock_synthesizer,
         mock_runner,
+        mock_generator,
     ):
         mock_context.return_value = {"project": {}}
         mock_selector.return_value = (
@@ -32,19 +34,34 @@ class TestOrchestrator(unittest.TestCase):
             "stdout": "{}",
         }
         mock_synthesizer.return_value = {
-            "status": "evidence_ready"
+            "status": "evidence_ready",
+            "tool_evidence": {
+                "spacebio_inspect_matrix": {
+                    "tool": "inspect_matrix",
+                    "status": "ok",
+                    "matrices": {},
+                }
+            },
+        }
+        mock_generator.return_value = {
+            "status": "passed",
+            "overall_status": "passed",
+            "matrices": {},
         }
 
         result = investigate("Check matrix validation")
 
-        self.assertEqual(result["status"], "evidence_ready")
+        self.assertEqual(result["status"], "answer_generated")
+        self.assertEqual(
+            result["answer_type"],
+            "deterministic_dataset_quality_report",
+        )
+        self.assertEqual(result["report"]["status"], "passed")
         self.assertEqual(
             result["selected_tools"],
             ["spacebio_inspect_matrix"],
         )
-        mock_runner.assert_called_once_with(
-            "spacebio_inspect_matrix"
-        )
+        mock_generator.assert_called_once()
 
     @patch("src.agent.orchestrator.run_registered_tool")
     def test_unsupported_question_does_not_execute_tools(
@@ -215,42 +232,50 @@ class TestOrchestrator(unittest.TestCase):
         mock_guardrails.assert_called_once()
         mock_generator.assert_called_once()
 
-    @patch("src.agent.orchestrator.validate_scientific_claims")
-    @patch("src.agent.orchestrator.generate_pca_answer")
+    @patch("src.agent.orchestrator.generate_dataset_quality_report")
     @patch("src.agent.orchestrator.run_registered_tool")
     @patch("src.agent.orchestrator.synthesize_evidence")
     @patch("src.agent.orchestrator.select_tools")
     @patch("src.agent.orchestrator.load_research_context")
-    def test_non_pca_question_remains_evidence_only(
+    def test_diagnostic_matrix_failure_generates_failed_report(
         self,
         mock_context,
         mock_selector,
         mock_synthesizer,
         mock_runner,
         mock_generator,
-        mock_guardrails,
     ):
         mock_context.return_value = {"project": {}}
         mock_selector.return_value = (
             "spacebio_inspect_matrix",
         )
         mock_runner.return_value = {
-            "ok": True,
-            "status": "ok",
-            "returncode": 0,
-            "stdout": "{}",
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 1,
+            "stdout": '{"tool": "inspect_matrix", "status": "validation_failed", "matrices": {}}',
         }
         mock_synthesizer.return_value = {
-            "status": "evidence_ready"
+            "status": "evidence_ready",
+            "tool_evidence": {
+                "spacebio_inspect_matrix": {
+                    "tool": "inspect_matrix",
+                    "status": "validation_failed",
+                    "matrices": {},
+                }
+            },
+        }
+        mock_generator.return_value = {
+            "status": "incomplete",
+            "overall_status": "incomplete",
+            "matrices": {},
         }
 
         result = investigate("Check matrix validation")
 
-        self.assertEqual(result["status"], "evidence_ready")
-        self.assertIn("evidence", result)
-        mock_generator.assert_not_called()
-        mock_guardrails.assert_not_called()
-
+        self.assertEqual(result["status"], "answer_generated")
+        self.assertEqual(result["report"]["status"], "incomplete")
+        mock_generator.assert_called_once()
 
 if __name__ == "__main__":
     unittest.main()

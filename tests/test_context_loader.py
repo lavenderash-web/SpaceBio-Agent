@@ -18,6 +18,11 @@ class TestContextLoader(unittest.TestCase):
 
         self.context = {
             "project": {"title": "Test project"},
+            "cohort_summary": {
+                "total_isolates": 63,
+                "spore_forming": 55,
+                "non_spore_forming": 8,
+            },
             "data_audit": {},
             "feature_profile": {},
             "pca_evidence": {},
@@ -82,6 +87,13 @@ class TestContextLoader(unittest.TestCase):
 
     def test_reject_invalid_json(self):
         self.path.write_text("{invalid json", encoding="utf-8")
+
+        with self.assertRaises(ContextLoadError):
+            load_research_context(self.path)
+
+    def test_reject_missing_cohort_summary(self):
+        del self.context["cohort_summary"]
+        self.write_context()
 
         with self.assertRaises(ContextLoadError):
             load_research_context(self.path)

@@ -70,6 +70,15 @@ class TestQuestionRouter(unittest.TestCase):
         self.assertFalse(result.supported)
         self.assertEqual(result.tools, ())
 
+    def test_route_dataset_quality_all_feature_matrices(self):
+        route = route_question(
+            "Inspect the quality and structure of all feature matrices."
+        )
+
+        self.assertTrue(route.supported)
+        self.assertEqual(route.category, "dataset_quality")
+        self.assertEqual(route.tools, ("spacebio_inspect_matrix",))
+
     def test_accept_pca_loading_question(self):
         result = route_question(
             "Which features contribute most strongly to PC1?"

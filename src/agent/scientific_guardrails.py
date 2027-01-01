@@ -78,8 +78,11 @@ def _is_careful_causal_limitation(text, start, end):
 
     relative_start = start - sentence_start
     prefix = sentence[:relative_start]
+    if re.search(r"\bnot\s+(?:a\s+)?$", prefix):
+        return True
 
     limitation_patterns = [
+        r"\bnot\s+(?:a\s+)?causal(?:\s+analysis)?\b",
         r"\bdoes not establish\b",
         r"\bdo not establish\b",
         r"\bcannot establish\b",

@@ -7,6 +7,8 @@ import pandas as pd
 
 
 ALLOWLIST = {
+    "COG": "data/processed/COG_Feature_Matrix.csv",
+    "KEGG": "data/processed/KEGG_Feature_Matrix.csv",
     "Stress": "data/processed/Stress_Feature_Matrix.csv",
     "Modules": "data/processed/Modules_Feature_Matrix.csv",
     "Panaroo": "data/processed/Panaroo_Feature_Matrix.csv",

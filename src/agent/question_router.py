@@ -64,6 +64,11 @@ KEYWORDS = {
         "missing values",
         "matrix structure",
         "isolate ids",
+        "all feature matrices",
+        "feature matrix quality",
+        "quality and structure",
+        "matrix integrity",
+        "numeric validity",
     ),
     "feature_quality": (
         "feature quality",

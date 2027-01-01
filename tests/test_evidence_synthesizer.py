@@ -13,6 +13,11 @@ class TestEvidenceSynthesizer(unittest.TestCase):
     def setUp(self):
         self.context = {
             "project": {"title": "Test project"},
+            "cohort_summary": {
+                "total_isolates": 63,
+                "spore_forming": 55,
+                "non_spore_forming": 8,
+            },
             "data_audit": {"audit": "preserved"},
             "feature_profile": {"profile": "preserved"},
             "pca_evidence": {"large_report": ["redundant"]},
@@ -81,6 +86,10 @@ class TestEvidenceSynthesizer(unittest.TestCase):
             result["existing_evidence"]["pca_evidence"],
             self.context["pca_evidence"],
         )
+        self.assertEqual(
+            result["existing_evidence"]["cohort_summary"],
+            self.context["cohort_summary"],
+        )
 
     def test_pca_investigation_omits_context_and_preserves_validated_tool_output(self):
         result = synthesize_evidence(
@@ -98,6 +107,10 @@ class TestEvidenceSynthesizer(unittest.TestCase):
             result["scientific_constraints"],
             self.context["scientific_constraints"],
         )
+        self.assertEqual(
+            result["existing_evidence"]["cohort_summary"],
+            self.context["cohort_summary"],
+      )
 
     def test_multi_tool_investigation_retains_existing_pca_context(self):
         result = synthesize_evidence(
@@ -153,12 +166,51 @@ class TestEvidenceSynthesizer(unittest.TestCase):
                 {"spacebio_inspect_matrix": execution},
             )
 
-    def test_reject_tool_validation_failure(self):
-        execution = dict(self.execution)
-        execution["stdout"] = json.dumps({
-            "tool": "inspect_matrix",
-            "status": "validation_failed",
-        })
+
+    def test_accept_diagnostic_validation_failure(self):
+        execution = {
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 1,
+            "stdout": json.dumps({
+                "tool": "inspect_matrix",
+                "status": "validation_failed",
+                "matrices": {
+                    "COG": {
+                        "numeric_validation": {
+                            "valid": False,
+                            "invalid_value_count": 2,
+                        }
+                    }
+                },
+            }),
+        }
+
+        result = synthesize_evidence(
+            self.context,
+            {"spacebio_inspect_matrix": execution},
+        )
+
+        self.assertEqual(result["status"], "evidence_ready")
+        diagnostic = result["tool_evidence"]["spacebio_inspect_matrix"]
+        self.assertEqual(diagnostic["status"], "validation_failed")
+        self.assertEqual(
+            diagnostic["matrices"]["COG"]["numeric_validation"]
+            ["invalid_value_count"],
+            2,
+        )
+
+    def test_reject_inconsistent_validation_failure_execution_status(self):
+        execution = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": json.dumps({
+                "tool": "inspect_matrix",
+                "status": "validation_failed",
+                "matrices": {},
+            }),
+        }
 
         with self.assertRaises(EvidenceSynthesisError):
             synthesize_evidence(
@@ -171,6 +223,120 @@ class TestEvidenceSynthesizer(unittest.TestCase):
             synthesize_evidence(
                 self.context,
                 {"unknown_tool": self.execution},
+            )
+
+    def test_accept_feature_qc_diagnostic_failure(self):
+        execution = {
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 1,
+            "stdout": json.dumps({
+                "tool": "inspect_feature_qc",
+                "status": "validation_failed",
+                "matrices": {"Stress": {"error": "Invalid values"}},
+            }),
+        }
+
+        result = synthesize_evidence(
+            self.context,
+            {"spacebio_inspect_feature_qc": execution},
+        )
+
+        diagnostic = result["tool_evidence"]["spacebio_inspect_feature_qc"]
+        self.assertEqual(diagnostic["status"], "validation_failed")
+
+    def test_accept_panaroo_validation_failure(self):
+        execution = {
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 1,
+            "stdout": json.dumps({
+                "tool": "validate_panaroo_reduction",
+                "status": "ok",
+                "validation_status": "invalid",
+                "original_feature_count": 59762,
+                "reduced_pattern_count": 17807,
+                "isolate_count": 63,
+                "isolate_order_matches": True,
+                "mapping_unique": True,
+                "mapping_complete": True,
+                "pattern_mismatch_count": 3,
+                "pattern_comparison": {
+                    "status": "compared",
+                    "reason": None,
+                },
+                "mismatch_count": 3,
+                "mismatches": [{"feature": "gene_A"}],
+            }),
+        }
+
+        result = synthesize_evidence(
+            self.context,
+            {"spacebio_validate_panaroo_reduction": execution},
+        )
+
+        diagnostic = result["tool_evidence"]["spacebio_validate_panaroo_reduction"]
+        self.assertEqual(diagnostic["validation_status"], "invalid")
+        self.assertEqual(diagnostic["mismatch_count"], 3)
+
+    def test_reject_panaroo_inconsistent_validation_status(self):
+        execution = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": json.dumps({
+                "tool": "validate_panaroo_reduction",
+                "status": "ok",
+                "validation_status": "invalid",
+                "original_feature_count": 10,
+                "reduced_pattern_count": 5,
+                "isolate_count": 63,
+                "mismatch_count": 1,
+                "mismatches": [],
+            }),
+        }
+
+        with self.assertRaises(EvidenceSynthesisError):
+            synthesize_evidence(
+                self.context,
+                {"spacebio_validate_panaroo_reduction": execution},
+            )
+
+
+    def test_reject_tool_error_json(self):
+        execution = {
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 1,
+            "stdout": json.dumps({
+                "tool": "inspect_matrix",
+                "status": "error",
+                "error": "Unexpected processing failure",
+            }),
+        }
+
+        with self.assertRaises(EvidenceSynthesisError):
+            synthesize_evidence(
+                self.context,
+                {"spacebio_inspect_matrix": execution},
+            )
+
+    def test_reject_diagnostic_with_wrong_exit_code(self):
+        execution = {
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 2,
+            "stdout": json.dumps({
+                "tool": "inspect_matrix",
+                "status": "validation_failed",
+                "matrices": {},
+            }),
+        }
+
+        with self.assertRaises(EvidenceSynthesisError):
+            synthesize_evidence(
+                self.context,
+                {"spacebio_inspect_matrix": execution},
             )
 
     def test_reject_missing_constraints(self):
