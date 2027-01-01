@@ -22,18 +22,15 @@ class TestOrchestrator(unittest.TestCase):
         mock_runner,
     ):
         mock_context.return_value = {"project": {}}
-
         mock_selector.return_value = (
             "spacebio_inspect_matrix",
         )
-
         mock_runner.return_value = {
             "ok": True,
             "status": "ok",
             "returncode": 0,
             "stdout": "{}",
         }
-
         mock_synthesizer.return_value = {
             "status": "evidence_ready"
         }
@@ -101,6 +98,158 @@ class TestOrchestrator(unittest.TestCase):
 
         with self.assertRaises(OrchestrationError):
             investigate("Check matrix validation")
+
+    @patch("src.agent.orchestrator.validate_scientific_claims")
+    @patch("src.agent.orchestrator.generate_pca_answer")
+    @patch("src.agent.orchestrator.run_registered_tool")
+    @patch("src.agent.orchestrator.synthesize_evidence")
+    @patch("src.agent.orchestrator.select_tools")
+    @patch("src.agent.orchestrator.load_research_context")
+    def test_successful_pca_answer_generation(
+        self,
+        mock_context,
+        mock_selector,
+        mock_synthesizer,
+        mock_runner,
+        mock_generator,
+        mock_guardrails,
+    ):
+        mock_context.return_value = {"project": {}}
+        mock_selector.return_value = (
+            "spacebio_summarize_pca_loadings",
+        )
+        mock_runner.return_value = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": "{}",
+        }
+        mock_synthesizer.return_value = {
+            "status": "evidence_ready"
+        }
+        mock_generator.return_value = {
+            "status": "answer_generated",
+            "answer_type": "deterministic_pca_evidence_report",
+            "interpretation_status": "evidence_summary_only",
+            "answer": "Validated PCA evidence summary.",
+            "validated_blocks": [
+                "COG", "KEGG", "Modules", "Stress", "Panaroo"
+            ],
+        }
+        mock_guardrails.return_value = {
+            "valid": True,
+            "violations": [],
+        }
+
+        result = investigate(
+            "Interpret PCA loadings for the feature blocks"
+        )
+
+        self.assertEqual(result["status"], "answer_generated")
+        self.assertEqual(
+            result["answer"],
+            "Validated PCA evidence summary.",
+        )
+        self.assertEqual(result["guardrails"], "passed")
+        self.assertEqual(
+            len(result["validated_blocks"]),
+            5,
+        )
+        mock_generator.assert_called_once()
+        mock_guardrails.assert_called_once_with(
+            "Validated PCA evidence summary."
+        )
+
+    @patch("src.agent.orchestrator.validate_scientific_claims")
+    @patch("src.agent.orchestrator.generate_pca_answer")
+    @patch("src.agent.orchestrator.run_registered_tool")
+    @patch("src.agent.orchestrator.synthesize_evidence")
+    @patch("src.agent.orchestrator.select_tools")
+    @patch("src.agent.orchestrator.load_research_context")
+    def test_guardrail_violation_blocks_pca_answer(
+        self,
+        mock_context,
+        mock_selector,
+        mock_synthesizer,
+        mock_runner,
+        mock_generator,
+        mock_guardrails,
+    ):
+        mock_context.return_value = {"project": {}}
+        mock_selector.return_value = (
+            "spacebio_summarize_pca_loadings",
+        )
+        mock_runner.return_value = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": "{}",
+        }
+        mock_synthesizer.return_value = {
+            "status": "evidence_ready"
+        }
+        mock_generator.return_value = {
+            "status": "answer_generated",
+            "answer_type": "deterministic_pca_evidence_report",
+            "interpretation_status": "evidence_summary_only",
+            "answer": "Spore formation causes heat resistance.",
+            "validated_blocks": [
+                "COG", "KEGG", "Modules", "Stress", "Panaroo"
+            ],
+        }
+        mock_guardrails.return_value = {
+            "valid": False,
+            "violations": [
+                {
+                    "rule": "causal_claim",
+                    "matched_text": "causes",
+                }
+            ],
+        }
+
+        with self.assertRaises(OrchestrationError):
+            investigate(
+                "Interpret PCA loadings for the feature blocks"
+            )
+
+        mock_guardrails.assert_called_once()
+        mock_generator.assert_called_once()
+
+    @patch("src.agent.orchestrator.validate_scientific_claims")
+    @patch("src.agent.orchestrator.generate_pca_answer")
+    @patch("src.agent.orchestrator.run_registered_tool")
+    @patch("src.agent.orchestrator.synthesize_evidence")
+    @patch("src.agent.orchestrator.select_tools")
+    @patch("src.agent.orchestrator.load_research_context")
+    def test_non_pca_question_remains_evidence_only(
+        self,
+        mock_context,
+        mock_selector,
+        mock_synthesizer,
+        mock_runner,
+        mock_generator,
+        mock_guardrails,
+    ):
+        mock_context.return_value = {"project": {}}
+        mock_selector.return_value = (
+            "spacebio_inspect_matrix",
+        )
+        mock_runner.return_value = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": "{}",
+        }
+        mock_synthesizer.return_value = {
+            "status": "evidence_ready"
+        }
+
+        result = investigate("Check matrix validation")
+
+        self.assertEqual(result["status"], "evidence_ready")
+        self.assertIn("evidence", result)
+        mock_generator.assert_not_called()
+        mock_guardrails.assert_not_called()
 
 
 if __name__ == "__main__":

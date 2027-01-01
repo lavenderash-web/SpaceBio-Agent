@@ -5,6 +5,11 @@
     "heat_treatment": "80 degrees C for 15 minutes",
     "research_target": "Explore genomic and functional differences associated with spore-forming status"
   },
+  "cohort_summary": {
+    "total_isolates": 63,
+    "spore_forming": 55,
+    "non_spore_forming": 8
+  },
   "data_audit": {
     "project": "SpaceBio-Agent",
     "status": "passed",
@@ -2506,6 +2511,7 @@
   ],
   "panaroo_pattern_mapping": "outputs/reports/Panaroo_Feature_Pattern_Mapping.csv",
   "scientific_constraints": [
+    "The cohort contains 55 spore-forming and 8 non-spore-forming isolates out of 63 total isolates.",
     "Spore-forming status is strongly confounded with genus.",
     "There are 55 spore-forming and only 8 non-spore-forming isolates.",
     "Do not interpret associations as causal effects.",

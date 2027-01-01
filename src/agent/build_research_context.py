@@ -10,12 +10,36 @@ OUTPUT = REPORTS / "research_context.json"
 def read_json(name):
     return json.loads((REPORTS / name).read_text())
 
+def build_cohort_summary():
+    metadata_path = ROOT / "data" / "metadata" / "Isolate_Metadata_and_Target.csv"
+    df = pd.read_csv(metadata_path)
+
+    required = {"isolate", "spore_forming"}
+    if not required.issubset(df.columns):
+        raise ValueError(f"Missing required columns: {required - set(df.columns)}")
+
+    if df["isolate"].isna().any() or df["isolate"].duplicated().any():
+        raise ValueError("Invalid isolate IDs: missing or duplicate values.")
+
+    if df["spore_forming"].isna().any():
+        raise ValueError("Missing spore-forming labels.")
+
+    labels = set(df["spore_forming"].unique())
+    if not labels.issubset({"yes", "no"}) or labels != {"yes", "no"}:
+        raise ValueError(f"Unexpected spore-forming labels: {labels}")
+
+    return {
+        "total_isolates": int(df["isolate"].nunique()),
+        "spore_forming": int((df["spore_forming"] == "yes").sum()),
+        "non_spore_forming": int((df["spore_forming"] == "no").sum())
+    }
 def read_csv(name):
     return pd.read_csv(REPORTS / name).replace(
         {float("nan"): None}
     ).to_dict("records")
 
 def main():
+    cohort = build_cohort_summary()
     context = {
         "project": {
             "title": "An Agentic Bioinformatics System for Investigating Microbial Stress-Adaptation Mechanisms",
@@ -23,6 +47,7 @@ def main():
             "heat_treatment": "80 degrees C for 15 minutes",
             "research_target": "Explore genomic and functional differences associated with spore-forming status"
         },
+        "cohort_summary": cohort,
         "data_audit": read_json("data_audit_report.json"),
         "feature_profile": read_json("feature_profile_summary.json"),
         "pca_evidence": read_json("pca_evidence_report.json"),
@@ -41,8 +66,14 @@ def main():
             "outputs/reports/Panaroo_Feature_Pattern_Mapping.csv"
         ),
         "scientific_constraints": [
+            f"The cohort contains {cohort['spore_forming']} spore-forming "
+            f"and {cohort['non_spore_forming']} non-spore-forming isolates "
+            f"out of {cohort['total_isolates']} total isolates.",
             "Spore-forming status is strongly confounded with genus.",
-            "There are 55 spore-forming and only 8 non-spore-forming isolates.",
+            (
+                f"There are {cohort['spore_forming']} spore-forming and only "
+                f"{cohort['non_spore_forming']} non-spore-forming isolates."
+            ),
             "Do not interpret associations as causal effects.",
             "Do not claim generalizable supervised prediction.",
             "COG, KEGG and Modules PCA variation is strongly structured by genus.",

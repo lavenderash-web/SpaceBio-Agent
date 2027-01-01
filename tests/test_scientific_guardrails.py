@@ -168,6 +168,49 @@ class TestScientificGuardrails(unittest.TestCase):
         )
         self.assertFalse(result["valid"])
 
+
+    def test_accept_negated_causal_statement(self):
+        result = validate_scientific_claims(
+            "The data do not show that spore formation "
+            "causes heat resistance."
+        )
+        self.assertTrue(result["valid"])
+
+    def test_accept_cannot_conclude_causal_statement(self):
+        result = validate_scientific_claims(
+            "We cannot conclude that spore formation "
+            "causes heat resistance."
+        )
+        self.assertTrue(result["valid"])
+
+    def test_flag_causal_claim_after_unrelated_limitation(self):
+        result = validate_scientific_claims(
+            "The analysis does not establish causation, "
+            "and spore formation causes heat resistance."
+        )
+        self.assertFalse(result["valid"])
+
+    def test_accept_explicitly_non_generalizable_statement(self):
+        result = validate_scientific_claims(
+            "The findings are not generalizable beyond "
+            "the sampled bacterial isolates."
+        )
+        self.assertTrue(result["valid"])
+
+    def test_accept_negated_universal_applicability(self):
+        result = validate_scientific_claims(
+            "These findings are not universally applicable."
+        )
+        self.assertTrue(result["valid"])
+
+    def test_flag_quoted_causal_claim_without_rejection(self):
+        result = validate_scientific_claims(
+            'The statement "Spore formation causes heat resistance" '
+            'was discussed in the report.'
+        )
+        self.assertFalse(result["valid"])
+
+
     # Input validation
 
     def test_reject_empty_input(self):

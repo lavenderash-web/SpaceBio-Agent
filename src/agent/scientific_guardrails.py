@@ -66,19 +66,17 @@ def _get_sentence(text, start, end):
     return text[sentence_start:sentence_end].lower()
 
 
+
 def _is_careful_causal_limitation(text, start, end):
     sentence = _get_sentence(text, start, end)
 
-    # Only the text before the causal match can establish
-    # that this particular claim is being limited.
-    relative_start = start - (
-        max(
-            text.rfind(".", 0, start),
-            text.rfind("!", 0, start),
-            text.rfind("?", 0, start),
-        ) + 1
-    )
+    sentence_start = max(
+        text.rfind(".", 0, start),
+        text.rfind("!", 0, start),
+        text.rfind("?", 0, start),
+    ) + 1
 
+    relative_start = start - sentence_start
     prefix = sentence[:relative_start]
 
     limitation_patterns = [
@@ -93,33 +91,39 @@ def _is_careful_causal_limitation(text, start, end):
         r"\bnot evidence of\b",
         r"\bdoes not demonstrate\b",
         r"\bnot establish(?:ed)?\b",
+        r"\bdoes not show that\b",
+        r"\bdo not show that\b",
+        r"\bcannot show that\b",
+        r"\bcan not show that\b",
+        r"\bcannot conclude that\b",
+        r"\bcan not conclude that\b",
+        r"\bdoes not conclude that\b",
+        r"\bdo not conclude that\b",
     ]
 
-    has_limitation = any(
-        re.search(pattern, prefix)
-        for pattern in limitation_patterns
-    )
-
-    if not has_limitation:
-        return False
-
-    # A contrast marker means the later claim may be a
-    # separate assertion rather than part of the limitation.
-    contrast_pattern = r"\b(?:but|however|yet|whereas)\b"
-
-    last_contrast = list(
-        re.finditer(contrast_pattern, prefix)
-    )
-
-    last_limitation_positions = []
+    limitation_matches = []
 
     for pattern in limitation_patterns:
-        for match in re.finditer(pattern, prefix):
-            last_limitation_positions.append(match.start())
+        limitation_matches.extend(
+            re.finditer(pattern, prefix)
+        )
 
-    if last_contrast and last_limitation_positions:
-        if last_contrast[-1].start() > max(last_limitation_positions):
-            return False
+    if not limitation_matches:
+        return False
+
+    last_limitation = max(
+        limitation_matches,
+        key=lambda match: match.start(),
+    )
+
+    text_after_limitation = prefix[last_limitation.end():]
+
+    # A contrast or a separate clause ends the limitation's scope.
+    if re.search(
+        r"[,;]|\b(?:but|however|yet|whereas|and)\b",
+        text_after_limitation,
+    ):
+        return False
 
     return True
 
@@ -210,6 +214,17 @@ def _is_explicitly_rejected_quote(text, start, end):
 
     return False
 
+
+def _is_negated_generalizability(text, start):
+    prefix = text[max(0, start - 50):start]
+
+    return bool(
+        re.search(
+            r"\bnot\s+$",
+            prefix,
+            re.IGNORECASE,
+        )
+    )
 def validate_scientific_claims(text):
     if not isinstance(text, str) or not text.strip():
         return {
@@ -237,6 +252,12 @@ def validate_scientific_claims(text):
                     match.end(),
                 ):
                     continue
+                if rule_name == "generalizable_prediction":
+                    if _is_negated_generalizability(
+                        text,
+                        match.start(),
+                    ):
+                        continue
                 if rule_name == "causal_claim":
                     if _is_careful_causal_limitation(
                         text,

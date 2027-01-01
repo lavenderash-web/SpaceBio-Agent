@@ -4,7 +4,11 @@ from src.agent.context_loader import load_research_context
 from src.agent.tool_selector import select_tools
 from src.agent.evidence_synthesizer import synthesize_evidence
 from src.agent_tools.runner import run_registered_tool
-
+from src.agent.answer_generator import (
+    generate_pca_answer,
+    AnswerGenerationError,
+)
+from src.agent.scientific_guardrails import validate_scientific_claims
 
 class OrchestrationError(RuntimeError):
     pass
@@ -73,7 +77,40 @@ def investigate(question: str) -> dict:
             "Evidence synthesis failed."
         ) from exc
 
-    # 6. Return structured evidence, not an invented conclusion.
+    # 6. Generate a deterministic PCA report.
+    if route.category == "pca_interpretation":
+        try:
+            generated = generate_pca_answer(evidence)
+        except AnswerGenerationError as exc:
+            raise OrchestrationError(
+                "PCA answer generation failed."
+            ) from exc
+
+        # 7. Validate generated claims before returning the answer.
+        guardrail_result = validate_scientific_claims(
+            generated["answer"]
+        )
+
+        if not guardrail_result["valid"]:
+            raise OrchestrationError(
+                "Scientific guardrails rejected the generated answer: "
+                + str(guardrail_result["violations"])
+            )
+
+        return {
+            "status": "answer_generated",
+            "question": question,
+            "category": route.category,
+            "selected_tools": list(selected_tools),
+            "reason": route.reason,
+            "answer_type": generated["answer_type"],
+            "interpretation_status": generated["interpretation_status"],
+            "answer": generated["answer"],
+            "validated_blocks": generated["validated_blocks"],
+            "guardrails": "passed",
+        }
+
+    # Other supported categories still return structured evidence.
     return {
         "status": "evidence_ready",
         "question": question,
