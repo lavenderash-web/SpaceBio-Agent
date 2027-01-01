@@ -12,6 +12,10 @@ from src.agent.dataset_quality_report import (
     generate_dataset_quality_report,
     DatasetQualityReportError,
 )
+from src.agent.feature_qc_report import (
+    generate_feature_qc_report,
+    FeatureQCReportError,
+)
 from src.agent.scientific_guardrails import validate_scientific_claims
 
 class OrchestrationError(RuntimeError):
@@ -93,6 +97,27 @@ def investigate(question: str) -> dict:
             "selected_tools": list(selected_tools),
             "reason": route.reason,
             "answer_type": "deterministic_dataset_quality_report",
+            "interpretation_status": "evidence_summary_only",
+            "report": generated,
+            "guardrails": "passed",
+        }
+
+    # 6. Generate a deterministic feature-QC report.
+    if route.category == "feature_quality":
+        try:
+            generated = generate_feature_qc_report(evidence)
+        except FeatureQCReportError as exc:
+            raise OrchestrationError(
+                "Feature quality report generation failed."
+            ) from exc
+
+        return {
+            "status": "answer_generated",
+            "question": question,
+            "category": route.category,
+            "selected_tools": list(selected_tools),
+            "reason": route.reason,
+            "answer_type": "deterministic_feature_qc_report",
             "interpretation_status": "evidence_summary_only",
             "report": generated,
             "guardrails": "passed",
