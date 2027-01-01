@@ -134,8 +134,9 @@ class InspectFeatureQCTests(unittest.TestCase):
         self.assertEqual(matrix["prevalence"]["feature-a"], 0.5)
         self.assertEqual(
             matrix["prevalence_definition"],
-            "finite numeric values greater than zero divided by total isolate count; "
-            "missing and invalid values are not detected",
+            "Prevalence is calculated as the proportion of isolates with finite numeric "
+            "values greater than zero. Missing and invalid values are assessed "
+            "separately by QC validation.",
         )
 
     def test_rare_and_common_threshold_boundaries_are_inclusive(self):
@@ -239,6 +240,52 @@ class InspectFeatureQCTests(unittest.TestCase):
                 "patterns": [],
                 "patterns_truncated": False,
             },
+        )
+
+    def test_pattern_output_is_deterministic_across_feature_column_order(self):
+        first = pd.DataFrame({
+            "isolate": ["i1", "i2", "i3"],
+            "feature-z": [0, 1, np.nan],
+            "feature-b": [0, 1, None],
+            "feature-c": [1, 0, np.nan],
+            "feature-a": [1, 0, None],
+            "feature-unique": [0, 0, 1],
+        })
+        reordered = first[
+            [
+                "isolate",
+                "feature-unique",
+                "feature-a",
+                "feature-c",
+                "feature-b",
+                "feature-z",
+            ]
+        ]
+
+        first_patterns = inspect_with_frame(first)["matrices"]["Stress"][
+            "identical_feature_patterns"
+        ]
+        reordered_patterns = inspect_with_frame(reordered)["matrices"]["Stress"][
+            "identical_feature_patterns"
+        ]
+
+        self.assertEqual(first_patterns, reordered_patterns)
+        self.assertEqual(
+            first_patterns["patterns"],
+            [
+                {
+                    "representative": "feature-a",
+                    "feature_count": 2,
+                    "features": ["feature-a", "feature-c"],
+                    "features_truncated": False,
+                },
+                {
+                    "representative": "feature-b",
+                    "feature_count": 2,
+                    "features": ["feature-b", "feature-z"],
+                    "features_truncated": False,
+                },
+            ],
         )
 
     def test_unhashable_isolate_id_becomes_per_matrix_error(self):

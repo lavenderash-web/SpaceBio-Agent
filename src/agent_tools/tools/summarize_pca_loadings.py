@@ -13,6 +13,7 @@ EXPLAINED_VARIANCE_COLUMNS = (
     "explained_variance_ratio",
     "cumulative_variance",
 )
+NUMERICAL_TOLERANCE = 1e-8
 
 
 def _read_csv(relative_path, required_columns=None):
@@ -188,7 +189,10 @@ def _validate_explained_variance(frame, relative_path):
         if ratio is not None and not 0 <= ratio <= 1:
             semantic_invalid = True
         if cumulative is not None:
-            if not 0 <= cumulative <= 1:
+            if (
+                cumulative < -NUMERICAL_TOLERANCE
+                or cumulative > 1.0 + NUMERICAL_TOLERANCE
+            ):
                 semantic_invalid = True
             cumulative_values.append(cumulative)
 
@@ -203,8 +207,8 @@ def _validate_explained_variance(frame, relative_path):
             and not math.isclose(
                 cumulative,
                 running_sum,
-                rel_tol=1e-8,
-                abs_tol=1e-8,
+                rel_tol=NUMERICAL_TOLERANCE,
+                abs_tol=NUMERICAL_TOLERANCE,
             )
         ):
             semantic_invalid = True

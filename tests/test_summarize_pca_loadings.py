@@ -250,7 +250,7 @@ class SummarizePcaLoadingsTests(unittest.TestCase):
 
     def test_rejects_cumulative_variance_outside_zero_to_one(self):
         invalid_cumulative = (
-            [-0.01, 0.3],
+            [-1.01e-8, 0.3],
             [0.6, 1.01],
         )
         for cumulative in invalid_cumulative:
@@ -264,6 +264,18 @@ class SummarizePcaLoadingsTests(unittest.TestCase):
                     "validation_failed",
                 )
                 self.assertEqual(result["status"], "validation_failed")
+
+    def test_accepts_cumulative_variance_rounding_above_one(self):
+        explained = valid_explained_variance()
+        explained["explained_variance_ratio"] = [0.6, 0.4000000000000004]
+        explained["cumulative_variance"] = [0.6, 1.0000000000000004]
+
+        result = run_summary(explained={"COG": explained})
+        block = result["blocks"]["COG"]
+
+        self.assertEqual(block["validation_status"], "valid")
+        self.assertTrue(block["explained_variance_validation"]["valid"])
+        self.assertEqual(result["status"], "ok")
 
     def test_rejects_decreasing_cumulative_variance(self):
         explained = valid_explained_variance()

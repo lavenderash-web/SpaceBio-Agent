@@ -65,16 +65,6 @@ def _bounded_mapping(mapping):
     )
 
 
-def _pattern_hash_value(value):
-    if _is_missing_value(value):
-        return ("missing",)
-    try:
-        hash(value)
-    except TypeError:
-        return ("unhashable", repr(value))
-    return value
-
-
 def _patterns_equal(left_values, right_values):
     try:
         return np.array_equal(left_values, right_values, equal_nan=True)
@@ -96,40 +86,40 @@ def _patterns_equal(left_values, right_values):
 
 
 def _identical_pattern_groups(frame, feature_names):
-    """Group exact column patterns using hashes and exact NumPy comparisons."""
+    """Group exact patterns by ordered row hashes, confirming collisions."""
     buckets = {}
-    for name in feature_names:
-        normalized_series = frame[name].map(
-            lambda value: np.nan if _is_missing_value(value) else value
-        )
-        normalized = normalized_series.to_numpy()
-        try:
-            digest = pd.util.hash_pandas_object(
-                normalized_series, index=False
-            ).sum()
-        except Exception:
-            digest = hash(tuple(_pattern_hash_value(value) for value in normalized))
-        bucket = buckets.setdefault(int(digest), [])
+    ordered_feature_names = sorted(
+        feature_names,
+        key=lambda name: (str(name), type(name).__name__),
+    )
+    signatures = pd.util.hash_pandas_object(
+        frame[ordered_feature_names].T,
+        index=False,
+    ).to_numpy(dtype=np.uint64, copy=False)
+
+    for name, signature in zip(ordered_feature_names, signatures):
+        values = frame[name].to_numpy(copy=False)
+        bucket = buckets.setdefault(int(signature), [])
         matched = False
-        for representative, members in bucket:
-            other = frame[representative].to_numpy()
-            other = np.asarray([
-                np.nan if _is_missing_value(value) else value
-                for value in other
-            ])
-            if _patterns_equal(normalized, other):
-                members.append(name)
+        for group in bucket:
+            if _patterns_equal(values, group["values"]):
+                group["members"].append(name)
                 matched = True
                 break
         if not matched:
-            bucket.append((name, [name]))
+            bucket.append({
+                "representative": name,
+                "values": values,
+                "members": [name],
+            })
 
     groups = []
     for bucket in buckets.values():
-        for representative, members in bucket:
+        for group in bucket:
+            members = group["members"]
             if len(members) > 1:
                 groups.append({
-                    "representative": representative,
+                    "representative": group["representative"],
                     "feature_count": len(members),
                     "features": members,
                 })
@@ -339,8 +329,9 @@ def _inspect_frame(relative_path, frame):
             prevalence_distribution_omitted > 0
         ),
         "prevalence_definition": (
-            "finite numeric values greater than zero divided by total isolate count; "
-            "missing and invalid values are not detected"
+            "Prevalence is calculated as the proportion of isolates with finite numeric "
+            "values greater than zero. Missing and invalid values are assessed "
+            "separately by QC validation."
         ),
         "rare_features": {
             "threshold": MISSING_THRESHOLD,

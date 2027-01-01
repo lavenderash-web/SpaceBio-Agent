@@ -23,7 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 STATE_DIR = Path.home() / ".sci" / "state" / "spacebio_tools"
 LOG_PATH = STATE_DIR / "runtime_log.jsonl"
 REGISTRY_PATH = Path(__file__).resolve().parent / "registry.json"
-PINNED_REGISTRY_SHA256 = "66cbb7fb146d8829bac49774e7ab1aecb9c0b2e897e7ac5c22568ee9fd59f43a"
+PINNED_REGISTRY_SHA256 = "dff2236fafcd9752102d297f66a4179234612c158c51155853a7fb3d09927e22"
 SCRATCH_DIR = Path.home() / ".sci" / "cache" / "scratch"
 
 PYTHON_PATH = Path("/home/codespace/.python/current/bin/python3").resolve()

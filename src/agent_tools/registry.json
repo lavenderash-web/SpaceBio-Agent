@@ -8,7 +8,7 @@
   "tools": {
     "spacebio_inspect_feature_qc": {
       "script": "src/agent_tools/tools/inspect_feature_qc.py",
-      "sha256": "0edd3808c141534d8bd08f650fca774769f87c6dc2902e89eb0dbca235b9b7ea",
+      "sha256": "835ef55529a7947ffa6469d55e8f96a9cab9540becb89b140023436ad9fdd670",
       "timeout_seconds": 300,
       "enabled": true
     },
@@ -20,7 +20,7 @@
     },
     "spacebio_summarize_pca_loadings": {
       "script": "src/agent_tools/tools/summarize_pca_loadings.py",
-      "sha256": "f82a5a8c30798b8fd9e507c2a5ac76cf04e5d14ac1bbb10f932c08262d2c8c80",
+      "sha256": "0636378bc5f8e42013d32cd7ca06d5375b37dd5e60ca3ccd62a83e80147cece5",
       "timeout_seconds": 300,
       "enabled": true
     },
