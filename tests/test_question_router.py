@@ -23,12 +23,55 @@ class TestQuestionRouter(unittest.TestCase):
         result = route_question("Validate Panaroo reduction")
         self.assertEqual(result.category, "panaroo_validation")
 
+    def test_pca_across_all_feature_blocks_including_panaroo(self):
+        result = route_question(
+            "Summarize the PCA results across COG, KEGG, Modules, Stress, and Panaroo"
+        )
+
+        self.assertTrue(result.supported)
+        self.assertEqual(result.category, "pca_interpretation")
+        self.assertEqual(result.tools, ("spacebio_summarize_pca_loadings",))
+
+    def test_pca_across_panaroo_alone(self):
+        result = route_question("Summarize PCA results for Panaroo")
+
+        self.assertTrue(result.supported)
+        self.assertEqual(result.category, "pca_interpretation")
+        self.assertEqual(result.tools, ("spacebio_summarize_pca_loadings",))
+
+    def test_explain_panaroo_reduction_validation(self):
+        result = route_question(
+            "Explain the Panaroo reduction validation results"
+        )
+
+        self.assertTrue(result.supported)
+        self.assertEqual(result.category, "panaroo_validation")
+        self.assertEqual(
+            result.tools,
+            ("spacebio_validate_panaroo_reduction",),
+        )
+
     def test_multi_domain(self):
         result = route_question(
             "Check matrix validation and summarize PCA loadings"
         )
         self.assertEqual(result.category, "multi_domain")
         self.assertEqual(len(result.tools), 2)
+
+    def test_panaroo_reduction_with_pca_remains_multi_domain(self):
+        result = route_question(
+            "Summarize PCA results and validate the Panaroo reduction"
+        )
+
+        self.assertTrue(result.supported)
+        self.assertEqual(result.category, "multi_domain")
+        self.assertEqual(
+            result.tools,
+            (
+                "spacebio_summarize_pca_loadings",
+                "spacebio_validate_panaroo_reduction",
+            ),
+        )
 
     def test_causal_question_rejected(self):
         result = route_question(

@@ -88,7 +88,7 @@ KEYWORDS = {
         "explained variance",
     ),
     "panaroo_validation": (
-        "panaroo",
+        "panaroo reduction",
         "pattern reduction",
         "reduced matrix",
         "lossless reduction",
