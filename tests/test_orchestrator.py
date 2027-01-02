@@ -11,6 +11,32 @@ from src.agent.feature_qc_report import FeatureQCReportError
 
 class TestOrchestrator(unittest.TestCase):
 
+    def _investigate_panaroo_evidence(self, validation):
+        with patch(
+            "src.agent.orchestrator.load_research_context",
+            return_value={"project": {}},
+        ), patch(
+            "src.agent.orchestrator.select_tools",
+            return_value=("spacebio_validate_panaroo_reduction",),
+        ), patch(
+            "src.agent.orchestrator.run_registered_tool",
+            return_value={
+                "ok": True,
+                "status": "ok",
+                "returncode": 0,
+                "stdout": "{}",
+            },
+        ), patch(
+            "src.agent.orchestrator.synthesize_evidence",
+            return_value={
+                "status": "evidence_ready",
+                "tool_evidence": {
+                    "spacebio_validate_panaroo_reduction": validation,
+                },
+            },
+        ):
+            return investigate("Explain the Panaroo reduction validation results.")
+
     @patch("src.agent.orchestrator.generate_dataset_quality_report")
     @patch("src.agent.orchestrator.run_registered_tool")
     @patch("src.agent.orchestrator.synthesize_evidence")
@@ -403,6 +429,247 @@ class TestOrchestrator(unittest.TestCase):
             "Feature quality report generation failed.",
         ):
             investigate("Identify rare features")
+
+    @patch("src.agent.orchestrator.run_registered_tool")
+    @patch("src.agent.orchestrator.synthesize_evidence")
+    @patch("src.agent.orchestrator.select_tools")
+    @patch("src.agent.orchestrator.load_research_context")
+    def test_successful_panaroo_validation_generates_answer(
+        self,
+        mock_context,
+        mock_selector,
+        mock_synthesizer,
+        mock_runner,
+    ):
+        mock_context.return_value = {"project": {}}
+        mock_selector.return_value = (
+            "spacebio_validate_panaroo_reduction",
+        )
+        mock_runner.return_value = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": "{}",
+        }
+        validation = {
+            "tool": "validate_panaroo_reduction",
+            "status": "ok",
+            "validation_status": "valid",
+            "original_feature_count": 59762,
+            "reduced_pattern_count": 623,
+            "isolate_count": 63,
+            "isolate_order_matches": True,
+            "mapping_unique": True,
+            "mapping_complete": True,
+            "pattern_mismatch_count": 0,
+            "pattern_comparison": {"status": "compared", "reason": None},
+        }
+        mock_synthesizer.return_value = {
+            "status": "evidence_ready",
+            "tool_evidence": {
+                "spacebio_validate_panaroo_reduction": validation,
+            },
+        }
+
+        result = investigate("Explain the Panaroo reduction validation results.")
+
+        self.assertEqual(result["status"], "answer_generated")
+        self.assertEqual(
+            result["answer_type"],
+            "deterministic_panaroo_validation_report",
+        )
+        self.assertEqual(result["validation_status"], "valid")
+        self.assertIn("59,762 original features", result["answer"])
+        self.assertIn("623 patterns across 63 isolates", result["answer"])
+        self.assertIn("Isolate order matches: True", result["answer"])
+        self.assertIn("Mapping unique: True; complete: True", result["answer"])
+        self.assertIn("Pattern mismatch count: 0", result["answer"])
+        self.assertIn(
+            "identical feature-presence patterns across isolates",
+            result["answer"],
+        )
+        self.assertIn("not establish biological or functional equivalence", result["answer"])
+        self.assertEqual(result["guardrails"], "passed")
+
+    @patch("src.agent.orchestrator.run_registered_tool")
+    @patch("src.agent.orchestrator.synthesize_evidence")
+    @patch("src.agent.orchestrator.select_tools")
+    @patch("src.agent.orchestrator.load_research_context")
+    def test_failed_panaroo_validation_does_not_claim_success(
+        self,
+        mock_context,
+        mock_selector,
+        mock_synthesizer,
+        mock_runner,
+    ):
+        mock_context.return_value = {"project": {}}
+        mock_selector.return_value = (
+            "spacebio_validate_panaroo_reduction",
+        )
+        mock_runner.return_value = {
+            "ok": False,
+            "status": "tool_error",
+            "returncode": 1,
+            "stdout": "{}",
+        }
+        mock_synthesizer.return_value = {
+            "status": "evidence_ready",
+            "tool_evidence": {
+                "spacebio_validate_panaroo_reduction": {
+                    "tool": "validate_panaroo_reduction",
+                    "status": "validation_failed",
+                    "validation_status": "invalid",
+                    "original_feature_count": 59762,
+                    "reduced_pattern_count": 623,
+                    "isolate_count": 63,
+                    "isolate_order_matches": True,
+                    "mapping_unique": False,
+                    "mapping_complete": True,
+                    "pattern_mismatch_count": 2,
+                    "pattern_comparison": {
+                        "status": "compared",
+                        "reason": None,
+                    },
+                },
+            },
+        }
+
+        result = investigate("Explain the Panaroo reduction validation results.")
+
+        self.assertEqual(result["status"], "answer_generated")
+        self.assertEqual(result["validation_status"], "invalid")
+        self.assertTrue(result["answer"].startswith("Panaroo reduction validation failed:"))
+        self.assertIn("validation failed", result["answer"])
+        self.assertIn("Pattern mismatch count: 2", result["answer"])
+        self.assertNotIn("reduction validation passed", result["answer"])
+
+    def test_failed_panaroo_validation_reports_skipped_pattern_comparison(self):
+        validation = {
+            "tool": "validate_panaroo_reduction",
+            "status": "validation_failed",
+            "validation_status": "invalid",
+            "original_feature_count": 59762,
+            "reduced_pattern_count": 623,
+            "isolate_count": 63,
+            "isolate_order_matches": False,
+            "mapping_unique": True,
+            "mapping_complete": True,
+            "pattern_mismatch_count": None,
+            "pattern_comparison": {
+                "status": "skipped",
+                "reason": "isolate_order_mismatch",
+            },
+        }
+
+        result = self._investigate_panaroo_evidence(validation)
+
+        self.assertEqual(result["status"], "answer_generated")
+        self.assertEqual(result["validation_status"], "invalid")
+        self.assertIn("Panaroo reduction validation failed:", result["answer"])
+        self.assertIn("Isolate order matches: False", result["answer"])
+        self.assertIn(
+            "Pattern mismatch count: not computed "
+            "(comparison skipped: isolate_order_mismatch)",
+            result["answer"],
+        )
+        self.assertNotIn("reduction validation passed", result["answer"])
+
+    @patch("src.agent.orchestrator.run_registered_tool")
+    @patch("src.agent.orchestrator.synthesize_evidence")
+    @patch("src.agent.orchestrator.select_tools")
+    @patch("src.agent.orchestrator.load_research_context")
+    def test_missing_panaroo_validation_evidence_fails_safely(
+        self,
+        mock_context,
+        mock_selector,
+        mock_synthesizer,
+        mock_runner,
+    ):
+        mock_context.return_value = {"project": {}}
+        mock_selector.return_value = (
+            "spacebio_validate_panaroo_reduction",
+        )
+        mock_runner.return_value = {
+            "ok": True,
+            "status": "ok",
+            "returncode": 0,
+            "stdout": "{}",
+        }
+        mock_synthesizer.return_value = {
+            "status": "evidence_ready",
+            "tool_evidence": {
+                "spacebio_validate_panaroo_reduction": {
+                    "tool": "validate_panaroo_reduction",
+                    "status": "ok",
+                    "validation_status": "valid",
+                    "original_feature_count": 59762,
+                },
+            },
+        }
+
+        with self.assertRaisesRegex(
+            OrchestrationError,
+            "Panaroo validation evidence has invalid reduced_pattern_count",
+        ):
+            investigate("Explain the Panaroo reduction validation results.")
+
+    def test_valid_panaroo_status_rejects_contradictory_validation_evidence(self):
+        valid_result = {
+            "tool": "validate_panaroo_reduction",
+            "status": "ok",
+            "validation_status": "valid",
+            "original_feature_count": 100,
+            "reduced_pattern_count": 50,
+            "isolate_count": 63,
+            "isolate_order_matches": True,
+            "mapping_unique": True,
+            "mapping_complete": True,
+            "pattern_mismatch_count": 0,
+            "pattern_comparison": {"status": "compared", "reason": None},
+        }
+        contradictions = (
+            {"mapping_unique": False},
+            {"isolate_order_matches": False},
+            {"pattern_mismatch_count": 1},
+        )
+
+        for contradiction in contradictions:
+            validation = {**valid_result, **contradiction}
+            with self.subTest(contradiction=contradiction):
+                with self.assertRaisesRegex(
+                    OrchestrationError,
+                    "Panaroo valid status contradicts",
+                ):
+                    self._investigate_panaroo_evidence(validation)
+
+    def test_panaroo_feature_counts_must_be_positive_and_ordered(self):
+        valid_result = {
+            "tool": "validate_panaroo_reduction",
+            "status": "ok",
+            "validation_status": "valid",
+            "original_feature_count": 100,
+            "reduced_pattern_count": 50,
+            "isolate_count": 63,
+            "isolate_order_matches": True,
+            "mapping_unique": True,
+            "mapping_complete": True,
+            "pattern_mismatch_count": 0,
+            "pattern_comparison": {"status": "compared", "reason": None},
+        }
+        invalid_counts = (
+            {
+                "original_feature_count": 10,
+                "reduced_pattern_count": 11,
+            },
+            {"original_feature_count": 0},
+            {"reduced_pattern_count": 0},
+        )
+
+        for count_changes in invalid_counts:
+            validation = {**valid_result, **count_changes}
+            with self.subTest(count_changes=count_changes):
+                with self.assertRaises(OrchestrationError):
+                    self._investigate_panaroo_evidence(validation)
 
 
 if __name__ == "__main__":
