@@ -13,9 +13,11 @@ server = MCPServer(
     name="SpaceBio-Agent",
     version="0.1.0",
     instructions=(
-        "Provides four controlled bioinformatics analysis tools. "
-        "All execution is delegated to the validated SpaceBio-Agent "
-        "registry and its Landlock sandbox."
+        "Provides a research-question investigator and four controlled "
+        "bioinformatics analysis tools. "
+        "The analysis tools execute through the validated registry and "
+        "Landlock sandbox; investigation routes questions to those tools "
+        "and packages their evidence."
     ),
 )
 

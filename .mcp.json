@@ -8,6 +8,7 @@
         "src.agent_tools.mcp_server"
       ],
       "tools": [
+        "spacebio_investigate",
         "spacebio_inspect_matrix",
         "spacebio_inspect_feature_qc",
         "spacebio_summarize_pca_loadings",

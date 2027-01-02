@@ -43,9 +43,19 @@ Landlock Sandbox
 Bioinformatics Analysis Results
 ```
 
-The MCP adapter exposes only explicitly registered analysis tools. All tool execution is delegated to the existing registry and sandboxed runner.
+The MCP adapter exposes a question-investigation endpoint and four direct analysis tools. The direct tools execute through the validated registry and sandboxed runner; the investigator routes supported questions to those tools and packages their evidence.
 
-## Available Analysis Tools
+## MCP Tools
+
+### Investigator and orchestration endpoint
+
+| Tool | Purpose |
+|---|---|
+| `spacebio_investigate` | Accepts a research question, routes supported requests to one or more direct analysis tools, and returns a validated evidence summary or deterministic report. Unsupported questions return an unsupported response without invoking analysis tools. |
+
+### Direct analysis tools
+
+These endpoints run one specific analysis directly through the secure registered-tool runner.
 
 | Tool | Purpose |
 |---|---|
@@ -82,7 +92,7 @@ Security controls include:
 - No network access or subprocess execution by analysis tools.
 - Execution timeouts and bounded output.
 
-The MCP adapter does not implement arbitrary code execution. It exposes only the four registered tools and delegates execution to the validated runner.
+The MCP adapter does not implement arbitrary code execution. It exposes four direct registered tools and an investigator endpoint that can invoke only those tools through the validated runner.
 
 **Environment requirement:** The current sandbox configuration requires Linux Landlock ABI 4 support.
 
@@ -145,7 +155,7 @@ python -m src.agent_tools.mcp_server
 
 For Copilot integration, open the repository in a supported VS Code or GitHub Codespaces environment, discover the `spacebioAgent` MCP server, and start it.
 
-The four registered analysis tools should then be available to the Copilot Agent.
+The five MCP endpoints should then be available to the Copilot Agent: the investigator endpoint and four direct analysis tools.
 
 ## Testing
 
@@ -155,7 +165,7 @@ Run the complete unit test suite:
 python -m unittest discover -s tests -v
 ```
 
-The current regression suite contains 52 tests covering the four analysis tools.
+The regression suite covers the four direct analysis tools, orchestration, and MCP endpoint registration and dispatch.
 
 ## Current Validation Results
 
@@ -170,13 +180,13 @@ The existing real-data validation established:
 - Zero Panaroo pattern mismatches.
 - All five PCA feature blocks passed local loading and explained-variance validation.
 
-The MCP integration was also tested through GitHub Copilot, with all four registered tools successfully invoked.
+MCP endpoint registration and dispatch were verified through automated tests. The four registered analysis tools were also independently validated through the secure runner.
 
 ## Development Status
 
 **Implemented:**
 - Secure tool registry and execution runner.
-- Four controlled bioinformatics analysis tools.
+- Four controlled bioinformatics analysis tools and a research-question investigator endpoint.
 - MCP v2 server adapter.
 - GitHub Copilot MCP integration.
 - Unit testing and real-data validation.
